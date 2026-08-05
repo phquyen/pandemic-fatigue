@@ -1,0 +1,186 @@
+"CountryName","CountryCode","max_C6_level","days_full_lockdown","days_partial_lockdown","days_recommended","first_lockdown_date"
+"China","CHN",3,906,22,117,20200123
+"Chile","CHL",3,433,122,0,20200325
+"India","IND",3,233,762,67,20200126
+"Pakistan","PAK",3,222,157,354,20200323
+"Sri Lanka","LKA",3,204,217,497,20200318
+"Panama","PAN",3,165,444,46,20200317
+"Honduras","HND",3,159,645,0,20200316
+"Colombia","COL",3,124,360,237,20200325
+"Palestine","PSE",3,124,403,22,20200322
+"Georgia","GEO",3,123,188,136,20200309
+"Peru","PER",3,107,580,0,20200315
+"Azerbaijan","AZE",3,106,78,289,20200331
+"Myanmar","MMR",3,100,892,10,20200404
+"Senegal","SEN",3,97,72,0,20200325
+"Bhutan","BTN",3,94,241,362,20200326
+"Kenya","KEN",3,92,480,237,20200320
+"El Salvador","SLV",3,87,223,55,20200321
+"Cambodia","KHM",3,82,187,203,20200803
+"Russia","RUS",3,82,114,374,20200330
+"Oman","OMN",3,78,250,75,20200410
+"Jamaica","JAM",3,71,652,12,20200313
+"Bangladesh","BGD",3,63,407,32,20200319
+"Kazakhstan","KAZ",3,63,303,208,20200319
+"Paraguay","PRY",3,61,514,7,20200310
+"Libya","LBY",3,56,374,48,20200322
+"Djibouti","DJI",3,55,0,60,20200323
+"Saudi Arabia","SAU",3,55,35,131,20200323
+"Brazil","BRA",3,54,477,128,20200313
+"Congo","COG",3,53,649,0,20200328
+"Lebanon","LBN",3,50,506,175,20200316
+"Serbia","SRB",3,50,3,642,20200315
+"Kyrgyz Republic","KGZ",3,47,145,49,20200314
+"Venezuela","VEN",3,47,535,22,20200313
+"Kuwait","KWT",3,45,196,243,20200322
+"Philippines","PHL",3,44,635,68,20200315
+"Jordan","JOR",3,40,397,95,20200318
+"Nepal","NPL",3,40,221,356,20200320
+"Argentina","ARG",3,39,522,97,20200319
+"Cuba","CUB",3,38,369,63,20200324
+"Bosnia and Herzegovina","BIH",3,35,224,145,20200320
+"Malaysia","MYS",3,34,342,171,20200318
+"Algeria","DZA",3,32,544,0,20200323
+"Barbados","BRB",3,31,451,92,20200328
+"Ecuador","ECU",3,28,217,87,20200317
+"Madagascar","MDG",3,28,488,87,20200323
+"Sudan","SDN",3,22,92,180,20200323
+"Dominican Republic","DOM",3,20,499,61,20200317
+"Suriname","SUR",3,18,660,17,20200328
+"Bahamas","BHS",3,17,586,0,20200320
+"Greece","GRC",3,17,487,265,20200323
+"Laos","LAO",3,15,291,83,20200330
+"Rwanda","RWA",3,14,700,0,20200321
+"Israel","ISR",3,11,247,3,20200317
+"Timor-Leste","TLS",3,11,255,192,20200328
+"Turkey","TUR",3,10,316,153,20200309
+"Australia","AUS",3,8,377,75,20200324
+"Gambia","GMB",3,8,59,155,20200318
+"Papua New Guinea","PNG",3,8,212,325,20200407
+"Mauritius","MUS",3,7,107,145,20200323
+"Romania","ROU",3,7,381,196,20200312
+"Afghanistan","AFG",3,6,167,0,20200325
+"Moldova","MDA",3,6,172,245,20200324
+"Sierra Leone","SLE",3,6,144,179,20200405
+"Bolivia","BOL",3,4,367,55,20200317
+"Iraq","IRQ",3,4,532,217,20200313
+"Aruba","ABW",3,3,262,191,20200321
+"Botswana","BWA",3,3,347,201,20200402
+"Solomon Islands","SLB",3,3,55,59,20200520
+"Morocco","MAR",3,2,558,6,20200320
+"Puerto Rico","PRI",3,2,402,31,20200315
+"Gabon","GAB",3,1,696,21,20200321
+"Albania","ALB",2,0,556,164,20200313
+"Angola","AGO",2,0,177,642,20200327
+"Austria","AUT",2,0,293,18,20200316
+"Bahrain","BHR",2,0,121,553,20200318
+"Belgium","BEL",2,0,307,88,20200318
+"Belize","BLZ",2,0,421,252,20200427
+"Bermuda","BMU",2,0,324,191,20200404
+"Brunei","BRN",2,0,128,170,20210807
+"Bulgaria","BGR",2,0,37,59,20200318
+"Burkina Faso","BFA",2,0,106,110,20200321
+"Canada","CAN",2,0,354,319,20200314
+"Cape Verde","CPV",2,0,117,671,20200320
+"Central African Republic","CAF",2,0,337,219,20200508
+"Chad","TCD",2,0,338,17,20200402
+"Croatia","HRV",2,0,52,130,20200320
+"Cyprus","CYP",2,0,386,167,20200324
+"Czech Republic","CZE",2,0,189,61,20200315
+"Democratic Republic of Congo","COD",2,0,509,153,20200406
+"Dominica","DMA",2,0,132,244,20200401
+"Egypt","EGY",2,0,94,0,20200325
+"Eritrea","ERI",2,0,796,214,20200323
+"Estonia","EST",2,0,56,53,20200329
+"Eswatini","SWZ",2,0,431,179,20200327
+"Fiji","FJI",2,0,690,0,20200319
+"France","FRA",2,0,301,42,20200317
+"Germany","DEU",2,0,307,63,20200309
+"Ghana","GHA",2,0,20,165,20200330
+"Guam","GUM",2,0,41,387,20200316
+"Guatemala","GTM",2,0,235,152,20200322
+"Guinea","GIN",2,0,669,0,20200330
+"Guyana","GUY",2,0,694,24,20200326
+"Haiti","HTI",2,0,551,104,20200319
+"Hungary","HUN",2,0,288,131,20200312
+"Indonesia","IDN",2,0,535,253,20200410
+"Iran","IRN",2,0,373,260,20200319
+"Ireland","IRL",2,0,244,123,20200326
+"Italy","ITA",2,0,680,129,20200223
+"Kiribati","KIR",2,0,266,0,20200401
+"Kosovo","RKS",2,0,558,36,20200313
+"Latvia","LVA",2,0,46,204,20200313
+"Lesotho","LSO",2,0,433,260,20200318
+"Liberia","LBR",2,0,131,212,20200321
+"Lithuania","LTU",2,0,124,228,20200316
+"Luxembourg","LUX",2,0,262,228,20200317
+"Macao","MAC",2,0,67,18,20220606
+"Malawi","MWI",2,0,263,178,20200418
+"Mali","MLI",2,0,45,150,20200326
+"Malta","MLT",2,0,69,15,20200313
+"Mauritania","MRT",2,0,404,0,20200319
+"Mexico","MEX",2,0,386,335,20200330
+"Monaco","MCO",2,0,287,241,20200124
+"Mongolia","MNG",2,0,157,422,20200127
+"Mozambique","MOZ",2,0,378,204,20200401
+"Namibia","NAM",2,0,311,189,20200327
+"Netherlands","NLD",2,0,144,470,20200312
+"New Zealand","NZL",2,0,191,2,20200321
+"Niger","NER",2,0,12,10,20200329
+"Nigeria","NGA",2,0,661,58,20200323
+"Poland","POL",2,0,20,472,20200331
+"Portugal","PRT",2,0,313,140,20200315
+"Qatar","QAT",2,0,49,714,20200317
+"San Marino","SMR",2,0,140,249,20200308
+"Seychelles","SYC",2,0,347,112,20200408
+"Singapore","SGP",2,0,72,681,20200403
+"Slovak Republic","SVK",2,0,265,124,20200312
+"Slovenia","SVN",2,0,174,100,20200314
+"Somalia","SOM",2,0,121,494,20200411
+"South Africa","ZAF",2,0,603,41,20200326
+"South Korea","KOR",2,0,28,427,20200223
+"South Sudan","SSD",2,0,454,179,20200324
+"Spain","ESP",2,0,386,171,20200314
+"Syria","SYR",2,0,165,208,20200312
+"Taiwan","TWN",2,0,69,0,20210519
+"Tajikistan","TJK",2,0,3,48,20200509
+"Thailand","THA",2,0,147,473,20200321
+"Togo","TGO",2,0,373,301,20200320
+"Tonga","TON",2,0,910,0,20200329
+"Trinidad and Tobago","TTO",2,0,240,101,20200313
+"Tunisia","TUN",2,0,436,33,20200320
+"Turkmenistan","TKM",2,0,7,20,20210309
+"Uganda","UGA",2,0,645,21,20200330
+"United Arab Emirates","ARE",2,0,40,58,20200313
+"United Kingdom","GBR",2,0,180,210,20200313
+"United States","USA",2,0,354,543,20200315
+"United States Virgin Islands","VIR",2,0,87,422,20200325
+"Uruguay","URY",2,0,11,415,20200313
+"Uzbekistan","UZB",2,0,141,142,20200327
+"Vanuatu","VUT",2,0,86,122,20200326
+"Vietnam","VNM",2,0,473,96,20200401
+"Yemen","YEM",2,0,645,73,20200316
+"Zambia","ZMB",2,0,23,101,20200409
+"Zimbabwe","ZWE",2,0,892,122,20200323
+"Andorra","AND",1,0,0,146,20200313
+"Belarus","BLR",1,0,0,503,20200401
+"Benin","BEN",1,0,0,201,20210406
+"Costa Rica","CRI",1,0,0,730,20200401
+"Cote d'Ivoire","CIV",1,0,0,618,20200323
+"Denmark","DNK",1,0,0,421,20200303
+"Ethiopia","ETH",1,0,0,202,20200408
+"Faeroe Islands","FRO",1,0,0,189,20210216
+"Finland","FIN",1,0,0,406,20200316
+"Greenland","GRL",1,0,0,324,20200318
+"Hong Kong","HKG",1,0,0,740,20200205
+"Japan","JPN",1,0,0,940,20200407
+"Liechtenstein","LIE",1,0,0,398,20200316
+"Norway","NOR",1,0,0,383,20201105
+"Sweden","SWE",1,0,0,581,20200325
+"Switzerland","CHE",1,0,0,347,20200317
+"Tanzania","TZA",1,0,0,21,20211012
+"Ukraine","UKR",1,0,0,550,20200316
+"Burundi","BDI",0,0,0,0,Inf
+"Cameroon","CMR",0,0,0,0,Inf
+"Iceland","ISL",0,0,0,0,Inf
+"Nicaragua","NIC",0,0,0,0,Inf

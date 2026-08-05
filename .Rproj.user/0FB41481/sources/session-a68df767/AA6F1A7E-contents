@@ -1,0 +1,82 @@
+---
+title: "Week 3 Progress"
+author: Quyen Pham
+output:
+  beamer_presentation:
+    theme: "Copenhagen"
+    colortheme: "rose"
+date: "2026-06-19"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  fig.process = NULL,
+  crop = NULL,
+  cache = TRUE
+)
+
+source("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/scripts/PartB_Covid19_Fatigue_Hidden_Pattern_Investigate.R")
+```
+
+# Research Question
+
+Who is most susceptible to compliance fatigue, and how does this vary across demographic groups in Australia during the COVID-19 pandemic?
+
+
+# Problem understanding
+- Government imposed protective health policies during Covid-19, but compliance with these policies was never constant
+- Observe pattern: compliance starts high - gradually declines -> "PANDEMIC FATIGUE" 
+- Project A: Investigated stringency - compliance relationship across eight behaviours
+
+# Motivation
+- Cannot design effective long-term policies without knowing which populations need the most support
+- Identifying high risk for fatigue for targeted, timely interventions instead of policy tightening
+- Preparing for future outbreaks -> Government will do a head start for these groups
+
+# Background
+- Taylor et al. (2022): Pandemic fatigue causes burnout and apathy, making people more lax about protective measures
+- Joana et al. (2021): The group most susceptible to compliance fatigue is young adults who experience psychological distress, low income, and lower trust in government
+- Patherick et al. (2021): Young adults, low income workers, casual employees, and people living in crowded housing were likely to experience greater fatigue because distancing restrictions and social life
+
+
+# Datasets
+**YouGov Behaviour Tracker**
+
+- Individual-level survey data, 30+ countries
+- Fortnightly surveys 2020–2022
+- Measures: health behaviours, trust in Gov, risk perception, demographics
+
+**OxCGRT Policy Tracker**
+
+- Daily policy records, 180+ countries
+- 4 group policies: Containment, Health, Economic, Vaccination
+- Ordinal values scale, state-level data available
+
+```{r}
+dataset_summary <- data.frame(
+  Dataset      = c("YouGov", "OxCGRT"),
+  `Before`     = c("53,833 x 513", "1,096 x 61"),
+  Country      = c(29, 185),
+  `Miss >80%`  = c(447, 3),
+  `Miss >50%`  = c(38, 5),
+  `Miss <50%`  = c(85, 49),
+  `After`      = c("52,822 x 41", "1,096 x 26")
+)
+
+knitr::kable(dataset_summary, align = "c")
+```
+
+# Key findings
+- Demographics
+  - Gender
+  - Age
+  - Employment status 
+- Psychology
+  - Trust in Gov
+  - Risk perception
+# Summarisation
+# Future works
+\begingroup
+\fontsize{8}{9}\selectfont
+

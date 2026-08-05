@@ -1,0 +1,163 @@
+---
+title: "Presentation"
+author: Quyen Pham
+output:
+  beamer_presentation:
+    theme: "Copenhagen"
+    colortheme: "rose"
+date: "2026-06-23"
+header-includes:
+  - \setbeamertemplate{headline}{}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  fig.process = NULL,
+  crop = NULL,
+  cache = TRUE
+)
+
+source("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/scripts/PartB_Covid19_Fatigue_Hidden_Pattern_Investigate.R")
+```
+
+# Research Question
+
+## Research Question
+
+Who is most susceptible to compliance fatigue, and how does this vary across demographic groups in Australia during the COVID-19 pandemic?
+
+# Problem Understanding
+
+## Problem Understanding
+
+- Government imposed protective health policies during Covid-19, but compliance with these policies was never constant
+- Observe pattern: compliance starts high - gradually declines, its called "PANDEMIC FATIGUE" 
+- Project A: Investigated stringency - compliance relationship across eight behaviours
+
+# Motivation
+
+## Motivation
+
+- Cannot design effective long-term policies without knowing which populations need the most support
+- Knowing who fatigues first → target support there, instead of tightening rules for everyone
+- Preparing for future outbreaks → Government will start for these groups first
+
+# Background
+
+## Background
+
+- Taylor et al. (2022): Pandemic fatigue causes burnout and apathy, making people more lax about protective measures
+- Joana et al. (2021): The group most susceptible to compliance fatigue is young adults who experience psychological distress, low income, and lower trust in government
+- Patherick et al. (2021): Young adults, low income workers, casual employees, and people living in crowded housing were likely to experience greater fatigue because distancing restrictions and social life
+
+# Dataset
+
+## Dataset Overview
+
+**YouGov Behaviour Tracker**
+
+- Individual-level survey data, 30+ countries
+- Fortnightly surveys 2020–2022
+- Measures: health behaviours, trust in Gov, risk perception, demographics
+
+**OxCGRT Policy Tracker**
+
+- Daily policy records, 180+ countries
+- 4 group policies: Containment, Health, Economic, Vaccination
+- Ordinal value scale, state-level data available
+
+## Dataset Summary
+
+```{r}
+dataset_summary <- data.frame(
+  Dataset = c("YouGov", "OxCGRT"),
+  Before  = c("53,833 x 513", "1,096 x 61"),
+  Miss80  = c(447, 3),
+  Miss50  = c(38, 5),
+  MissLt50 = c(85, 49),
+  After   = c("52,822 x 41", "1,096 x 26")
+)
+
+names(dataset_summary) <- c("Dataset", "Shape Before",
+                             ">80%", ">50%", "<50%", "Shape After")
+knitr::kable(dataset_summary, align = "c")
+```
+
+## Project B Key Variables
+
+- `C6M_Stay.at.home.requirements`: stay at home requirement (1-5 scale)
+- `StringencyIndex_Average`: overall government policy stringency
+- `age_group`, `gender`, `employment_group`, `state`: demographic predictors
+- `date`: periods
+
+# Methods
+
+## Methods
+
+- Hidden pattern investigation: split data into three phases (w1-29 / w30-40 / w40-52)
+- Trend comparison across targeted groups
+
+- **Base model**: compliance ~ group (age / gender / employment status)
+- **Upgrade model 1** - add time: compliance ~ group x phase
+- **Upgrade model 2** - add stringency_avg: compliance ~ group x phase + stringency_avg
+- **Decay-point**: drop 2-point compared to where they started
+
+# Key Findings
+
+## Hidden Period Pattern
+
+- During week 30–40
+- Stringency intensity increased
+
+```{r, out.width="70%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/Hidden_pattern.pdf")
+```
+
+## Fatigue by Gender
+
+- Similar trend suggests gender does not strongly affect the compliance trend
+
+```{r, out.width="80%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/Gender_level12_gap.pdf")
+```
+
+## Fatigue by Age and Employment Status
+
+- Young people compliance > older people
+
+```{r, out.width="80%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/Age_all_level_gap.pdf")
+```
+
+## Retired – Male Group
+
+- Retired-men group shows more fatigue
+
+```{r, out.width="80%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/Retired_gender_all_level_gap.pdf")
+```
+
+## Retired – Male – State
+
+- By state: Western Australia, South Australia, and Victoria show the retired-men group's compliance trend declining faster than others
+
+```{r, out.width="80%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/model_state.png")
+```
+
+# Discussion
+
+## Discussion
+
+- Summary of findings
+- Unexpected pattern: during weeks 30–40, stringency peaked from 40 to over 70
+- Limitation: data recorded new sample at each qweek → "decay" as group-level, not individual-level
+
+# Future Work
+
+## Future Work
+
+- Investigating more hidden patterns
+- Psychological variable (trust in government): currently handling missing values only
+

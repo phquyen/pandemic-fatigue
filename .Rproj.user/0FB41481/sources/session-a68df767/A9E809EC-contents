@@ -1,0 +1,179 @@
+@article{Hale2021,
+  title={A global panel database of pandemic policies ({Oxford COVID-19 Government Response Tracker})},
+  author={Hale, Thomas and Angrist, Noam and Goldszmidt, Rafael and Kira, Beatriz and Petherick, Anna and Phillips, Toby and Webster, Samuel and Cameron-Blake, Emily and Hallas, Laura and Majumdar, Saptarshi and Tatlow, Helen},
+  journal={Nature Human Behaviour},
+  volume={5},
+  number={4},
+  pages={529--538},
+  year={2021},
+  publisher={Nature Publishing Group}
+}
+
+@misc{Jones2020,
+  title={{Imperial College London YouGov Covid Data Hub}},
+  author={Jones, Sarah P. and {Imperial College London Big Data Analytical Unit} and {YouGov Plc}},
+  year={2020},
+  month={April},
+  version={1.0},
+  publisher={YouGov Plc},
+  url={https://github.com/YouGov-Data/covid-19-tracker}
+}
+
+@article{Petherick2021,
+  title={A worldwide assessment of changes in adherence to {COVID-19} protective behaviours and hypothesized pandemic fatigue},
+  author={Petherick, Anna and Goldszmidt, Rafael and Andrade, Erica B and Furst, Rodrigo and Hale, Thomas and Pott, Annalena and Wood, Alexander},
+  journal={Nature Human Behaviour},
+  volume={5},
+  number={9},
+  pages={1145--1160},
+  year={2021},
+  publisher={Nature Publishing Group}
+}
+
+@article{Taylor2022,
+  title={Who develops pandemic fatigue? {Insights} from Latent Class Analysis},
+  author={Taylor, Steven and Rachor, Gordon S and Asmundson, Gordon J G},
+  journal={PloS One},
+  volume={17},
+  number={11},
+  pages={e0276791},
+  year={2022},
+  publisher={Public Library of Science}
+}
+
+ 
+@article{Atalan2020,
+  title={Is the lockdown important to prevent the {COVID-19} pandemic? 
+         {Effects} on psychology, environment and economy-perspective},
+  author={Atalan, Abdulkadir},
+  journal={Annals of Medicine and Surgery},
+  volume={56},
+  pages={38},
+  year={2020},
+  publisher={Elsevier},
+  note={PMCID: PMC7293850, PMID: 32562476},
+  url={https://pmc.ncbi.nlm.nih.gov/articles/PMC7293850/}
+}
+
+@article{Murphy2023,
+  title={Effectiveness of social distancing measures and lockdowns for 
+         reducing transmission of {COVID-19} in non-healthcare, 
+         community-based settings},
+  author={Murphy, Caitriona and Lim, Wey Wen and Mills, Cathal and 
+          Wong, Jessica Y and Chen, Dongxuan and Xie, Yanmy and 
+          Li, Mingwei and Gould, Susan and Xin, Hualei and 
+          Cheung, Justin K and Bhatt, Samir and Cowling, Benjamin J and 
+          Donnelly, Christl A},
+  journal={Philosophical Transactions of the Royal Society B},
+  year={2023},
+  page={3},
+  note={PMCID: PMC10446910, PMID: 37611629},
+  url={https://pmc.ncbi.nlm.nih.gov/articles/PMC10446910/}
+}
+
+@article{Dowd2020,
+  title={Demographic science aids in understanding the spread and 
+         fatality rates of {COVID-19}},
+  author={Dowd, Jennifer Beam and Andriano, Liliana and Brazel, David M 
+          and Rotondi, Valentina and Block, Per and Ding, Xuejie and 
+          Liu, Yan and Mills, Melinda C},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={117},
+  number={18},
+  pages={9697},
+  year={2020},
+  publisher={National Academy of Sciences},
+  note={Edited by Douglas S. Massey, Princeton University}
+}
+
+@article{Kowalski2021,
+  title={Protection Motivation and the {COVID-19} Virus},
+  author={Kowalski, Robin M and Black, Kathryn J},
+  journal={Health Communication},
+  volume={36},
+  number={1},
+  pages={16},
+  year={2021},
+  publisher={Taylor \& Francis}
+}
+
+@misc{AustralianGovernment2021,
+  title={Australia vaccinating children against {COVID-19} from early next year},
+  author={{Australian Government Department of Health}},
+  year={2021},
+  month={December},
+  url={https://www.health.gov.au/news/australia-vaccinating-children-against-covid-19-from-early-next-year},
+  note={Published 5 December 2021}
+}
+
+@article{Taylor2022,
+  title={Who develops pandemic fatigue? {Insights} from {Latent Class Analysis}},
+  author={Taylor, Steven and Rachor, Geoffrey S and Asmundson, Gordon J G},
+  journal={PLOS ONE},
+  volume={17},
+  number={11},
+  pages={1--2},
+  year={2022},
+  publisher={Public Library of Science},
+  doi={10.1371/journal.pone.0276791},
+  url={https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0276791}
+}
+
+@article{Pasion2020,
+  title={The {AGE} Effect on Protective Behaviors During the {COVID-19} Outbreak: Sociodemographic, Perceptions and Psychological Accounts},
+  author={Pasion, Rita and Paiva, Tiago O and Fernandes, Carina and Barbosa, Fernando},
+  journal={Frontiers in Psychology},
+  volume={11},
+  pages={3},
+  year={2020},
+  publisher={Frontiers Media SA},
+  doi={10.3389/fpsyg.2020.561785},
+  url={https://doi.org/10.3389/fpsyg.2020.561785}
+}
+@book{Wooldridge2019,
+  title={Introductory Econometrics: A Modern Approach},
+  author={Wooldridge, Jeffrey M},
+  year={2016},
+  publisher={Cengage Learning},
+  edition={7}
+}
+
+@article{Ryan2025,
+  title={Face mask mandates alter major determinants of adherence to protective health behaviours in {Australia}},
+  author={Ryan, Matthew and Ye, Jinjing and Sexton, Justin and Hickson, Roslyn I and Brindal, Emily},
+  year={2025},
+  institution={Commonwealth Scientific and Industrial Research Organisation (CSIRO)}
+}
+
+@techreport{EvansWhipp2023,
+  title={Young adults returning to live with parents during {COVID-19}},
+  author={Evans-Whipp, Tracy and Prattley, Jennifer},
+  institution={Australian Institute of Family Studies},
+  year={2023},
+  month={January},
+  type={Research Snapshot},
+  number={8},
+  series={Growing Up in {Australia} Snapshot Series},
+  url={https://aifs.gov.au/growing-australia/all-research/research-snapshots/young-adults-returning-live-parents-during-covid}
+}
+
+@misc{AIHW2024,
+  title={{COVID-19}},
+  author={{Australian Institute of Health and Welfare}},
+  year={2024},
+  month={July},
+  institution={Australian Institute of Health and Welfare},
+  publisher={Australian Government},
+  url={https://www.aihw.gov.au/reports/covid-19/covid-19},
+  note={Last updated 16 July 2024}
+}
+
+@misc{AHPPC2020,
+  title        = {{Australian Health Protection Principal Committee (AHPPC) coronavirus (COVID-19) statement on 17 March 2020}},
+  author       = {{Australian Health Protection Principal Committee}},
+  year         = {2020},
+  month        = {March},
+  day          = {17},
+  howpublished = {\url{https://www.health.gov.au/news/australian-health-protection-principal-committee-ahppc-coronavirus-covid-19-statement-on-17-march-2020?language=en}},
+  note         = {Australian Government Department of Health, accessed 5 August 2026}
+}

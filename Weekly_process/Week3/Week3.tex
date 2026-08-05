@@ -1,0 +1,254 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{Copenhagen}
+\usecolortheme[]{rose}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+\usepackage{caption}
+% Make caption package work with longtable
+\makeatletter
+\def\fnum@table{\tablename~\thetable}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Week 3 Progress},
+  pdfauthor={Quyen Pham},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{\texorpdfstring{Week 3 Progress}{Week 3 Progress}}
+\author{\texorpdfstring{Quyen Pham}{Quyen Pham}}
+\date{2026-06-19}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}{Research Question}
+\protect\phantomsection\label{research-question}
+Who is most susceptible to compliance fatigue, and how does this vary
+across demographic groups in Australia during the COVID-19 pandemic?
+\end{frame}
+
+\begin{frame}{Problem understanding}
+\protect\phantomsection\label{problem-understanding}
+\begin{itemize}
+\tightlist
+\item
+  Government imposed protective health policies during Covid-19, but
+  compliance with these policies was never constant
+\item
+  Observe pattern: compliance starts high - gradually declines
+  -\textgreater{} ``PANDEMIC FATIGUE''
+\item
+  Project A: Investigated stringency - compliance relationship across
+  eight behaviours
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Motivation}
+\protect\phantomsection\label{motivation}
+\begin{itemize}
+\tightlist
+\item
+  Cannot design effective long-term policies without knowing which
+  populations need the most support
+\item
+  Identifying high risk for fatigue for targeted, timely interventions
+  instead of policy tightening
+\item
+  Preparing for future outbreaks -\textgreater{} Government will do a
+  head start for these groups
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Background}
+\protect\phantomsection\label{background}
+\begin{itemize}
+\tightlist
+\item
+  Taylor et al.~(2022): Pandemic fatigue causes burnout and apathy,
+  making people more lax about protective measures
+\item
+  Joana et al.~(2021): The group most susceptible to compliance fatigue
+  is young adults who experience psychological distress, low income, and
+  lower trust in government
+\item
+  Patherick et al.~(2021): Young adults, low income workers, casual
+  employees, and people living in crowded housing were likely to
+  experience greater fatigue because distancing restrictions and social
+  life
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Datasets}
+\protect\phantomsection\label{datasets}
+\textbf{YouGov Behaviour Tracker}
+
+\begin{itemize}
+\tightlist
+\item
+  Individual-level survey data, 30+ countries
+\item
+  Fortnightly surveys 2020--2022
+\item
+  Measures: health behaviours, trust in Gov, risk perception,
+  demographics
+\end{itemize}
+
+\textbf{OxCGRT Policy Tracker}
+
+\begin{itemize}
+\tightlist
+\item
+  Daily policy records, 180+ countries
+\item
+  4 group policies: Containment, Health, Economic, Vaccination
+\item
+  Ordinal values scale, state-level data available
+\end{itemize}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1125}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1750}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1125}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1375}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1375}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1625}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1625}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Before
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Country
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Miss..80.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Miss..50.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Miss..50..1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+After
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+YouGov & 53,833 x 513 & 29 & 447 & 38 & 85 & 52,822 x 41 \\
+OxCGRT & 1,096 x 61 & 185 & 3 & 5 & 49 & 1,096 x 26 \\
+\bottomrule\noalign{}
+\end{longtable}
+}
+\end{frame}
+
+\begin{frame}{Key findings}
+\protect\phantomsection\label{key-findings}
+\begin{itemize}
+\tightlist
+\item
+  Demographics
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Gender
+  \item
+    Age
+  \item
+    Employment status
+  \end{itemize}
+\item
+  Psychology
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Trust in Gov
+  \item
+    Risk perception \# Summarisation \# Future works \begingroup
+    \fontsize{8}{9}\selectfont
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\end{document}

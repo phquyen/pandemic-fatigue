@@ -1,0 +1,795 @@
+---
+title: "Who fatigues first? Demographic Predictors of Compliance Fatigue During COVID-19 Pandemic in Australia"
+author: "Thi Thuy Quyen Pham"
+date: "2026-03-18"
+subtitle: "Supervisor: Anthony Mays"
+
+output:
+  pdf_document:
+    number_sections: true
+  word_document: default
+
+bibliography: TestBibFile.bib
+geometry: top=20mm, left=20mm, right=20mm, bottom=20mm
+fontsize: 12pt
+header-includes:
+  - \usepackage{caption}
+  - \captionsetup{skip=2pt}
+---
+\newtheorem{theorem}{Theorem}
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE,  
+                      warning = FALSE,
+                      message = FALSE)
+```
+
+
+# Declaration
+
+In submitting this work I am indicating that I have read the University's Academic Integrity Policy. I declare that all material in this assessment is my own work except where there is clear acknowledgement and reference to the work of others. I give permission for this work to be reproduced and submitted to other academic staff for educational purposes.
+
+\newpage
+# Abstract
+
+COVID-19 caused enormous pressure on public health system and the worldwide economy, prompting governments around the world, including the Australian government, to introduce protective policies to control the pandemic. As these policies required population compliance, this compliance was rarely constant, people felt tired of restrictions, a phenomenon known as pandemic fatigue (@Taylor2022, pp.1-2). Given that Australia was no exception to this global pattern, this study therefore asks: among Australians, who grew tired of lockdown rules the fastest? 
+
+This study uses two public data sources from the Imperial College London/YouGov Covid-19 Behaviour dataset (YouGov) [@Jones2020] and the Oxford Covid-19 Government Response Tracker (OxCGRT) [@Hale2021] to investigate demographic group's compliance during the pandemic. Demographic variables including age, gender, and employment status were introduced alongside lockdown policy compliance and interacted with the three phases in an Ordinary Least Squares regression model. This allows us to track how compliance with lockdown policy behaviour changed across Australian's three phases and whether this change differed across demographic groups. 
+
+The results reveal two distinct stories. The first is one of decline among younger Australians aged 18-30, compliance started high but declined most sharply across phases ($\beta = -0.308, p < 0.001$). Similarly, the not working group showed the earlier compliance drop during the transition period ($\beta = -0.161$, $p <0.001$), while full time workers maintained the most stable compliance  of any employment group. the second is one of stability, among older Australians aged above 45, compliance was lower from the beginning and remained stable. This pattern reveals a non-compliance rather than fatigue, since there was no decline from an initial high baseline while full-time workers maintained the most stable compliance of any employment group.
+
+These findings suggest that younger and non-employed populations need early re-engagement before fatigue actually takes hold, while older individuals require sustained risk communication from the very beginning of a public health emergency. 
+
+\newpage
+
+# Introduction
+Covid-19 is caused by a virus that enters the body and multiplies, leading to profound impacts on both health and the economy. To curb its rapid spread, the Australian government introduced public health guidance, requiring individuals to comply with public policies, such as face mask wearing, social distancing, or self-isolation. The effectiveness of these measures, however, depends not only on their content and stringency, but also on the degree of compliance. 
+
+Yet compliance is not static. Research consistently shows that it erodes over ti me as populations experience what Taylor, Rachor and Asmundson (2022) define as pandemic fatigue. The pandemic fatigue as a form of chronic stress in which people become increasingly exhausted, experiencing emotional burnout, pessimism, apathy, and cynical or negative beliefs about the necessity of protective measures, causing them to become more lax about stay safe from infection. 
+
+Understanding when and among whom compliance fatigue occurs allows policymakers to deploy targeted re-engagement before fatigue takes hold. Furthermore, each community group exhibits different levels of compliance in controlling the spread of Covid-19. Understanding the distinct characteristics of each demographic group is therefore essential for designing suitable policies to maintain their protective behaviour across the full duration of a public health emergency. 
+
+Our study examines which demographic subgroups experienced the most rapid compliance decline during the Covid-19 lockdowns in Australia, using data from the Imperial College London/YouGov Covid-19 Behaviour dataset (YouGov) [@Jones2020] and the Oxford Covid-19 Government Response Tracker (OxCGRT) [@Hale2021]. A series of Ordinary Least Squares regression models was applied to identify whether age, gender, and employment status moderated the rate of compliance decline across Australia's pandemic period. 
+
+\newpage
+
+# Background
+
+Our study was built on the foundation of Ryan et al. (2025), which established that demographic and psychological factors predict compliance with Covid-19 protective behaviours in Australia, finding that predictors of compliance shifted from personal beliefs toward demographic factors following the introduction of mandates. Building on this foundation, our study extends this line of inquiry by tracking how compliance evolved continuously across the full pandemic timeline. It raises a question of which demographic groups experienced the most rapid erosion of compliance as the pandemic extended across multiple phases during the pandemic. 
+
+Complementing the Australian findings, Petherick et al. (2021, p.1145) provided one of the first large-scale empirical assessments of the pandemic fatigue hypothesis across 14 countries, which is a concern first raised by the World Health Organisation, examining whether compliance with protective behaviours had genuinely declined during 2020. They found that compliance decline was less intense in countries with high interpersonal trust, anticipating the trust effects later identified in the Australian context. They excluded Australia from the full-period sample because complete data were not available for the entire period. 
+
+Similarly, Jaureguizar et al. (2021, p.1249) highlighted young adults as the age group internationally least committed to compliance, noting that social distancing is particularly difficult to sustain during the developmental demands of early adulthood. They further noted that young people are more vulnerable to mental health problems, and limitations on social contact placed them at even higher risk (Merikangas et al. 2010 as cited in Jaureguizar et al. 2021).
+
+Finally, Taylor et al. (2022) provided the theoretical framework for these findings, defining pandemic fatigue as a form of chronic stress characterised by emotional burnout, pessimism, and growing apathy toward protective measures. 
+
+Despite this substantial body of literature, a critical gap remains. No study has examined which specific demographic subgroups in Australia experienced the fastest compliance decline across the full pandemic timeline, particularly during the later transition of the pandemic. This study addresses that gap directly, with the main question: 
+
+*Who is most susceptible to compliance fatigue, and how does this vary across demographic groups in Australia during the COVID-19 pandemic?*
+
+Our study consists of two public datasets: the Imperial College London/YouGov Covid-19 Behaviour dataset (YouGov) [@Jones2020] and the Oxford Covid-19 Government Response Tracker (OxCGRT) [@Hale2021]. The former dataset is an international survey across 29 countries between March 2020 and 3 March 2022 with 54 weeks, including 53,833 participants. Around 1000 respondents volunteered the survey about their symptoms, testing, self-isolation, social distancing, and behaviours per 'qweek' - the specific term of survey period. While the latter dataset records government policies daily across 185 countries in four categories: containment and closure, economic, health system, and vaccination. It provides a systematic set of cross-national, longitudinal measures of government responses from 1 January 2020. 
+
+This study applied Ordinary Least Squares (OLS) which is a base regression method for estimating linear relationship between continuous dependent variable and one or more predictor [@Wooldridge2019, pp.25-29]. The method identifies the best fit line through observed data by minimising the sum of squared differences between observed and predicted values. The general OLS model takes the form: $$y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \cdots + \beta_k x_{ik} + \varepsilon_i$$ where $y_i$ is the outcome for observation $i$, $\beta_0$ is the intercept representing the expected value of $y$ when all predictors equal zero, $\beta_1$,..., $\beta_k$ are the slope coefficients representing the expected change in $y$ for a one-unit increase in the corresponding predictor holding all other predictors constant $x_{il}$...$x_{ik}$ are the predictor values for observation $i$, and $\varepsilon_i$ is the error term capturing unexplained variation [@Wooldridge2019, pp.25-29, pp.68-73]. 
+
+OLS estimates the coefficient vector $\hat{\beta}$ by minimising the residual sum of squares form: $$\text{RSS} = \sum_{i=1}^{n} \hat{\varepsilon}_i^2 = \sum_{i=1}^{n} (y_i - \hat{y}_i)^2$$
+where **X** is the $n \times (k+1)$ design matrix of predictors and **y** is the $n \times 1$ vector of outcomes. 
+
+Building on this theoretical and empirical foundation, our study applies OLS regression with phase interaction terms to the Australian YouGov and OxCGRT data, examining which demographic subgroups exhibited the steepest compliance decline across the pandemic timeline. 
+
+# Methods 
+
+## Variable selection
+
+The study selected the self-reported social distancing on an ordinal scale from the YouGov dataset, chosen as the primary compliance proxy for its consistent measurement across 54 weeks. Gathering restrictions have been determined as one of the most effective interventions during the pandemic. There were approximately 260 studies in [@Murphy2023] confirmed stay-at-home policy strongly associated with reduced transmission in the community settings. In the OxCGRT dataset, this policy was applied globally in 71 countries (Appendix: lockdown_summary_by_country) during pandemic which supported the relevance of gathering avoidance as a meaningful and comparable compliance behavior. In addition, the lack of missing data, combined with the consistent responses collection throughout 54 weeks (Appendix: lockdown_response_per_week), facilitated the conduct of this research.  
+
+Age, gender, and employment status were selected as the three primary demographic covariates in the model. The selection was justified by [@Dowd2020] demonstrated demographic factors better predict the Covid-19 burden and inform governments. Insights into population structure contributed significantly to the effectiveness of social distancing measures. The age of respondents ranged from 18 to 98 years old which divided into 4 groups as shown in Table 1 (Age distribution of Respondents). 
+
+```{r tab-age-distribution, echo=FALSE}
+library(knitr)
+library(kableExtra)
+library(dplyr)
+
+age_table <- data.frame(
+  Age_Group = c("18-30", "30-45", "45-60", "Over 60"),
+  Count = c(10298, 16083, 12664, 14788),
+  Percent = c(19.13, 29.88, 23.52, 27.47)
+)
+
+kable(
+  age_table,
+  col.names = c("Age Group", "Count", "Percent (%)"),
+  align = c("l", "r", "r"),
+  booktabs = TRUE,
+  caption = "Age Distribution of Respondents"
+) %>%
+  kable_styling(
+    latex_options = c("hold_position"),
+    font_size = 10,
+    position = "center"
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  column_spec(1, width = "2cm") %>%
+  column_spec(2, width = "2.5cm") %>%
+  column_spec(3, width = "2.5cm")
+```
+
+The gender distribution was relatively balanced, with females and males accounting for 51.37% and 48.63% of the survey, respectively, in Table 2 (Gender Distribution of Respondents).
+
+```{r tab-gender-distribution, echo=FALSE}
+gender_table <- data.frame(
+  Gender = c("Female", "Male"),
+  Count = c(27654, 26179),
+  Percent = c(51.37, 48.63)
+)
+
+kable(
+  gender_table,
+  align = c("l", "r", "r"),
+  col.names = c("Gender", "Count", "Percent (%)"),
+  booktabs = TRUE,
+  caption = "Gender Distribution of Respondents"
+) %>%
+  kable_styling(
+    font = 10,
+    latex_options = "hold_position",
+    position = "center"
+  ) %>%
+  row_spec(0, bold = TRUE)
+```
+
+While the employment status was unevenly distributed across 10, with the three most common being full-time working, part-time working, and retired employment over 20%, the remaining containing disproportionately small sample sizes . To simplify analysis and improve the interpretability, the original ten employment status categories were consolidated into four broader groups Table 3 (Employment status distribution). 
+
+```{r tab-employment-status-distribution}
+library(knitr)
+library(kableExtra)
+employment_merge_table <- data.frame(
+  Original = c(
+    "Full time employment / Working full time (35+ hours per week)",
+    "Part time employment /Working part time (8-34 hours) / Working part time (less than 8 hours)",
+    "Not working / Not working - looking for work / Not working - not looking for work / Unemployed",
+    "Retired"
+  ),
+  Group = c("Full-time", "Part-time", "Not working", "Retired"),
+  Count = c(18581, 12284, 11874, 11094),
+  Percent = c(34.52, 22.82, 22.06, 20.61)
+)
+
+knitr::kable(
+  employment_merge_table,
+  col.names = c("Original Employment Status", "Group", "Count", "Percent (%)"),
+  align     = c("l", "l", "r", "r"),
+  booktabs  = TRUE,
+  caption   = "Recoding of Employment Status into Employment Groups"
+) %>%
+  kable_styling(
+    latex_options = c("hold_position", "scale_down"),
+    font_size     = 10,
+    position      = "center"
+  ) %>%
+  row_spec(0, bold = TRUE) %>%
+  column_spec(1, width = "8cm")
+```
+
+
+Add on: the stringency level rised from 40-70...
+Social distancing compliance did not decline linearly over time, instead, it exhibited three distinct temporal patterns. To capture these evolving policy compliance patterns, the dataset was segmented into three phases: phase 1 (weeks 1-30), phase 2 (weeks 31-40), and phase 3 (weeks 41-54). This phase approach enables a more detailed investigation of how compliance behaviour changed as individuals adapted to prolonged pandemic conditions. The figure 1 demonstrates the underlying patterns in social distancing compliance over time for two contrasting response types: 'not at all' and 'always' compliance. This figure strongly supports the identification of three separate phases throughout the pandemic period (**see full response types in Appendix **). 
+
+```{r compliance-plot, out.width="90%", fig.align="center",fig.cap="Compliance hidden pattern", fig.lp="Figure"}
+knitr::include_graphics(
+  "C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/report_compliance_hidden_pattern.png"
+)
+```
+
+Consistent with this, @AIHW2024 identified multiple Covid-19 waves in Australia that aligned with the three-phases division adopted in our study, supporting the validity of this phase segmentation. 
+
+
+## Models 
+The aim of this study is to determine how quickly compliance with stay-at-home behaviour decline across demographic subgroups during Australian's Covid-19 pandemic. Accordingly, OLS regression was applied to capture both direction and magnitude of compliance trends, and to test whether these trends differed significantly across age, gender, and employment groups. 
+
+A series of eight nested OLS regression models were estimated progressively, with each step building on the previous to isolate and refine the demographic predictors of compliance fatigue. The dependent variable in all models is self-reported avoidance of going out (i12_health_6 named in YouGov dataset), encoded on a five-point ordinal scale from 1 (not at all) to 5 (always). It treated these response values as continuous values to fix the model requirements. All regression models used the following reference categories: 18-30 for age group, female for gender, full-time for employment status, and phase 1 for the phase variable. All reported coefficients therefore represent differences relative to these reference categories, with positive values indicating higher compliance and negative values indicating lower compliance than the respective reference group.
+
+The modelling sequence proceeded in three steps. First, three base models (M1A, M1B, M1C) regressed compliance on each demographic predictor independently to assess whether age, gender, and employment status individually predict compliance level: $$\text{compliance}_i = \beta_0 + \beta_1(\text{demographic}_i) + \varepsilon_i$$
+
+Second, a combined demographic model (M2) incorporated all three predictors simultaneously to determine which demographic remains significant when controlling for the others: $$\text{compliance}_i = \beta_0 + \beta_1(\text{age\_group}_i) + \beta_2(\text{gender}_i) + \beta_3(\text{employment}_i) + \varepsilon_i$$
+
+Third, phase interaction models (M3A, M3B, M3C) extended the combined model by introducing an interaction term between the pandemic phase variable and each demographic predictor. The phase interaction model takes the form: 
+
+Model M3A: compliance ~ phase × age
+$$\text{compliance}_i = \beta_0 + \beta_1(\text{phase}_i) + \beta_2(\text{age\_group}_i) + \beta_3(\text{phase}_i \times \text{age\_group}_i) + \varepsilon_i$$
+Model M3B: compliance ~ phase × gender
+$$\text{compliance}_i = \beta_0 + \beta_1(\text{phase}_i) 
++ \beta_2(\text{gender}_i) 
++ \beta_3(\text{phase}_i \times \text{gender}_i) 
++ \varepsilon_i$$
+
+Model M3C: compliance ~ phase × employment
+
+$$\text{compliance}_i = \beta_0 + \beta_1(\text{phase}_i) 
++ \beta_2(\text{employment}_i) 
++ \beta_3(\text{phase}_i \times \text{employment}_i) 
++ \varepsilon_i$$
+
+Finally, our model combined phase model named M4 incorporated all demographic interactions simultaneously to identify which groups showed the largest compliance decline across phases after controlling for all other factors. Table below summaries the complete model sequence. 
+
+```{r table-model-explaination, warning=FALSE, message=FALSE}
+library(knitr)
+library(kableExtra)
+
+model_table <- data.frame(
+  Model = c("1A", "1B", "1C", "2", "3A", "3B", "3C", "4"),
+  Name = c(
+    "Age only", "Gender only", "Employment only",
+    "Combined demographics",
+    "Phase x Age", "Phase x Gender",
+    "Phase x Employment", "Combined phase interaction"
+  ),
+  Formula = c(
+    "compliance ~ age",
+    "compliance ~ gender",
+    "compliance ~ employment",
+    "compliance ~ age + gender + employment",
+    "compliance ~ phase × age",
+    "compliance ~ phase × gender",
+    "compliance ~ phase × employment",
+    "compliance ~ phase × (age + gender + employment)"
+  ),
+  Purpose = c(
+    "Does age predict compliance level independently?",
+    "Does gender predict compliance level independently?",
+    "Does employment status predict compliance independently?",
+    "Which demographics remain significant when controlling for each other?",
+    "Does compliance decline differ across phases by age group?",
+    "Does compliance decline differ across phases by gender?",
+    "Does compliance decline differ across phases by employment group?",
+    "Which groups show the largest compliance decline across phases after controlling for all demographics?"
+  )
+)
+         
+knitr::kable(
+  model_table,
+  col.names = c("Model", "Name", "Formula", "Purpose"),
+  align     = c("c", "l", "l", "l"),
+  booktabs  = TRUE,
+  escape    = FALSE,
+  caption   = "Summary of OLS Regression Models"
+) %>%
+  kable_styling(
+    font_size     = 10,
+    position      = "center",
+    latex_options = "hold_position"
+  ) %>%
+  pack_rows("Step 1: Base Models", 1, 3,
+            bold = TRUE, italic = FALSE,
+            indent = FALSE, hline_before = FALSE) %>%
+  pack_rows("Step 2: Combined Demographic Model", 4, 4,
+            bold = TRUE, italic = FALSE,
+            indent = FALSE, hline_before = FALSE) %>%
+  pack_rows("Step 3: Phase Interaction Models", 5, 8,
+            bold = TRUE, italic = FALSE,
+            indent = FALSE, hline_before = FALSE) %>%
+  row_spec(0, bold = TRUE) %>%
+  add_indent(c(1, 2, 3, 4, 5, 6, 7, 8)) %>%
+  column_spec(1, width = "1.2cm", bold = TRUE) %>%
+  column_spec(2, width = "3.5cm") %>%
+  column_spec(3, width = "5cm") %>%
+  column_spec(4, width = "5.5cm")
+```
+
+## Maths equations
+
+## Algorithms 
+
+The project used R programming language for data preparation, exploration, modelling processes, and supporting discussion analysis to investigate which demographic groups showed faster fatigue towards lockdown policies during the Covid-19 pandemic. The overall workflow consisted of four main stages:
+
+1. Data preparation
+  The two raw datasets were cleaned and transformed to improve data quality and prepare variables for analysis. This stage handled missing values, created relevant variables for these following stages. 
+  
+2. Data exploration
+  Exploratory data analysis was conducted to identify patterns, trends, and differences in social distancing compliance behaviour across demographic groups. Visualisation and summary statistics were used to understand the dataset. 
+  
+3. Modelling
+  Statistical modelling approaches were applied to examine changes in compliance over time and identify groups associated with different Covid-19 phases. 
+
+4. Discussion support analysis
+  Additional analyses were implemented to support interpretation of the modelling results. These analyses provided further evidence to validate the findings and improve understanding of the model outcomes. 
+
+```{r table-step-by-step}
+library(knitr)
+library(kableExtra)
+
+algo_table <- data.frame(
+  
+  Step = c(
+    # Data Preparation
+    "1", "2", "2", "3", "4",
+    # Data Exploration
+    "1", "2", "3", "4", "4", "4",
+    # Modelling
+    "1", "1", "1", "2", "3", "4", "4", "4", "5", "6",
+    # Discussion Support Analysis
+    "1", "1",
+    "2", "2",
+    "3",
+    "4", "4",
+    "5", "5",
+    "6", "6", "6"
+  ),
+  
+  Description = c(
+    # 1. Data Preparation
+    "Load OxCGRT and YouGov datasets; standardise missing value markers; extract numeric survey wave number",
+    "YouGov: convert endtime to date, year, month, ISO week, day of year, and fortnight",
+    "OxCGRT: convert integer date format (20200101) to date, year, month, day of year, and fortnight",
+    "Encode i12_health_6 from text to ordinal numeric scale: Not at all = 1, Rarely = 2, Sometimes = 3, Frequently = 4, Always = 5",
+    "Create age_group by binning continuous age: 18-30, 30-45, 45-60, Over 60",
+    # 2. Data Exploration
+    "Summarise demographic distributions: gender, age, employment status, household size",
+    "Analyse stay-at-home policy using run-length encoding to identify active/inactive periods and durations",
+    "Compute distribution of compliance responses overall and per survey wave (% per response level per qweek)",
+    "Visualise overall compliance trend across all survey waves",
+    "Visualise compliance trend per age group",
+    "Visualise compliance trend per gender",
+    # 3. Modelling
+    "Model 1A: compliance ~ age group",
+    "Model 1B: compliance ~ gender",
+    "Model 1C: compliance ~ employment group",
+    "Model 2: compliance ~ age + gender + employment (joint effect controlling for confounding)",
+    "Assign phase variable: Phase 1 (week 1-30), Phase 2 (week 31-40), Phase 3 (week 41-52)",
+    "Model 3A: compliance ~ phase x age group",
+    "Model 3B: compliance ~ phase x gender",
+    "Model 3C: compliance ~ phase x employment group",
+    "Model 4: compliance ~ phase x (age + gender + employment)",
+    "Model 5: compliance ~ phase x age group (not working subgroup only)",
+    # 4. Discussion Support Analysis
+    "Ease of self-isolation (i10_health) by age group - tests whether practical barriers explain non-compliance",
+    "Fear of COVID (WCRV_4) by age group - confirms Over 60 has lowest fear despite highest clinical risk",
+    "Fear of COVID per survey week for 18-30 group",
+    "Fear of COVID per survey week for 30-45 group",
+    "Fear of COVID across all age groups per response level (saved as separate CSV per level)",
+    "Depression (PHQ4_2: feeling down/depressed) by age group per week - 18-30 group",
+    "Depression (PHQ4_2) and anxiety (PHQ4_3) for 45-60 and Over 60 groups per week",
+    "PHQ4_2 across all age groups - extracts worst level (Nearly every day) for comparison",
+    "PHQ4_2 and PHQ4_3 across all employment groups per week",
+    "Household size distribution for 30-45 group and all age groups",
+    "Children under 18 in household by age group - supports 30-45 family protection argument",
+    "Age composition within employment groups; ease of isolation and life satisfaction by employment"
+  ),
+  
+  Lines = c(
+    # Data Preparation — All_Process.R
+    "47-65", "114-124", "128-133", "138-140", "151-155",
+    # Data Exploration — All_Process.R
+    "182-197", "202-217", "222-237", "254-291", "294-383", "386-667",
+    # Modelling — Models.R
+    "6-7", "10-11", "14-15", "20-21", "24-28",
+    "34-36", "39-41", "44-46", "49-53", "57-64",
+    # Discussion Support — All_Process.R
+    "827-832", "836-841",
+    "847-854", "857-864",
+    "867-899",
+    "907-914", "922-947",
+    "949-958", "960-974",
+    "980-989", "991-995",
+    "1002-1023"
+  ),
+  
+  File = c(
+    rep("Fatigue_All_Process.R", 5),
+    rep("Fatigue_All_Process.R", 6),
+    rep("Models.R", 10),
+    rep("Fatigue_All_Process.R", 12)
+  )
+)
+
+knitr::kable(
+  algo_table,
+  col.names = c("Step", "Description", "Lines", "File"),
+  align     = c("c", "l", "c", "l"),
+  booktabs  = TRUE,
+  escape    = FALSE,
+  caption   = "Algorithm: Data Preparation, Exploration, Modelling, and Discussion Support"
+) %>%
+  kable_styling(
+    font_size     = 9,
+    position      = "center",
+    latex_options = c("scale_down", "HOLD_position")
+  ) %>%
+  pack_rows("Data Preparation", 1, 5,
+            bold = TRUE, italic = FALSE,
+            color = "black", background = "white") %>%
+  pack_rows("Data Exploration", 6, 11,
+            bold = TRUE, italic = FALSE,
+            color = "black", background = "white") %>%
+  pack_rows("Modelling", 12, 21,
+            bold = TRUE, italic = FALSE,
+            color = "black", background = "white") %>%
+  pack_rows("Discussion Support Analysis", 22, 33,
+            bold = TRUE, italic = FALSE,
+            color = "black", background = "white") %>%
+  row_spec(0, bold = TRUE) %>%
+  column_spec(1, width = "0.8cm", bold = TRUE) %>%
+  column_spec(2, width = "9.0cm") %>%
+  column_spec(3, width = "1.5cm") %>%
+  column_spec(4, width = "2.5cm")
+```
+
+
+# Results
+
+This section presents the results of the OLS regression models, examining the relationship between demographic factors and compliance behaviour across the three pandemic phases. 
+
+## Base models (M1A, M1B, M1C)
+
+The univariate age model 1A revealed that both the 45-60 age group ($\beta = -0.227$, $p < 0.001$) and the over 60 group ($\beta = -0.213$, $p < 0.001$) reported lower compliance than the 18-30 reference group. While the 30-45 group showed no meaningful difference ($\beta = -0.023$, $p = 0.193$). The model explained 0.7% of compliance variation ($R^2$ = 0.007), **the result details in Appendix**.
+
+Model 1B showed the association between gender and compliance. Male respondents reported significantly lower compliance than female reference level ($\beta = -0.081$, $p < 0.001$), **the result details in Appendix**.
+
+Model 1C examined the association between employment group and compliance. The model revealed full-time workers, the not working group reported higher compliance, while part-time workers ($\beta = -0.149$, $p < 0.001$) and retired individuals ($\beta = -0.082$, $p < 0.001$) reported lower compliance, **the result details in Appendix**. 
+
+## Combined Demographic model (Model M2)
+
+Model 2 combined all three demographic predictor simultaneously and the age group and gender effects were consistent with the base models. However, the retired group coefficient reversed sign from model 1C ($\beta = -0.082$) to this model ($\beta = +0.097$, $p < 0.001$), indicating that once age was controlled, retired group showed higher compliance than full-time workers as reference level.  
+
+```{r result-model-combined-2}
+model_combined_df <- data.frame(
+  Term      = c("(Intercept)", "Age 30-45", "Age 45-60", "Age Over 60",
+                "Not working", "Part-time", "Retired", "Gender Male"),
+  Estimate  = c(3.3764, 0.0249, -0.2371, -0.2653,
+                0.1239, -0.1389, 0.0971, -0.0767),
+  Std.Error = c(0.0180, 0.0177, 0.0184, 0.0221,
+                0.0167, 0.0166, 0.0225, 0.0122),
+  t.value   = c(187.300, 1.407, -12.863, -11.981,
+                7.418, -8.352, 4.325, -6.282),
+  p.value   = c("<2e-16", "0.16", "<2e-16", "<2e-16",
+                "1.20e-13", "<2e-16", "1.53e-05", "3.37e-10"),
+  Sig       = c("***", "", "***", "***",
+                "***", "***", "***", "***")
+)
+
+knitr::kable(model_combined_df,
+             col.names = c("Term", "Estimate", "Std. Error",
+                           "t value", "p value", ""),
+             align  = "lrrrrl",
+             caption = "Combined Model: Compliance ~ Age + Employment + Gender")
+```
+
+## Phase models
+### Phase x Age (Model M3A)
+Model 3A experienced whether compliance decline differ across phases by age group. The 18-30 reference age group showed significant compliance declines in both phase 2 ($\beta = -0.077$, $p = 0.035$) and phase 3 ($\beta = -0.308$, $p < 0.001$). All other groups showed a positive compliance in both phase 2 and phase 3. 
+
+```{r}
+model_phase_age_df <- data.frame(
+  Term      = c("(Intercept)",
+                "Phase 2", "Phase 3",
+                "Age 30-45", "Age 45-60", "Age Over 60",
+                "Phase 2 x Age 30-45", "Phase 3 x Age 30-45",
+                "Phase 2 x Age 45-60", "Phase 3 x Age 45-60",
+                "Phase 2 x Age Over 60", "Phase 3 x Age Over 60"),
+  Estimate  = c(3.4262,
+                -0.0767, -0.3084,
+                -0.0464, -0.2992, -0.2612,
+                0.1266, 0.2037,
+                0.0655, 0.2565,
+                0.0662, 0.1658),
+  Std.Error = c(0.0179,
+                0.0363, 0.0332,
+                0.0232, 0.0244, 0.0236,
+                0.0466, 0.0420,
+                0.0491, 0.0441,
+                0.0473, 0.0428),
+  t.value   = c(191.068,
+                -2.113, -9.303,
+                -2.001, -12.285, -11.080,
+                2.714, 4.854,
+                1.333, 5.814,
+                1.400, 3.876),
+  p.value   = c("<2e-16",
+                "0.0346", "<2e-16",
+                "0.0454", "<2e-16", "<2e-16",
+                "0.0067", "1.21e-06",
+                "0.1824", "6.14e-09",
+                "0.1615", "0.000106"),
+  Sig       = c("***",
+                "*", "***",
+                "*", "***", "***",
+                "**", "***",
+                "", "***",
+                "", "***")
+)
+
+knitr::kable(model_phase_age_df,
+             col.names = c("Term", "Estimate", "Std. Error",
+                           "t value", "p value", ""),
+             align  = "lrrrrl",
+             caption = "Phase Model: Compliance ~ Phase x Age Group")
+```
+
+### Phase x Gender (Model M3B)
+Model 3B showed female compliance decline both in phase 2 ($\beta = -0.056$, $p = 0.012$) and phase 3 ($\beta = -0.151$, $p < 0.001$). While male respondents reported lower baseline compliance in phase 1 ($\beta = -0.105$, $p = 0.012$), but had positive compliance trend in phase 2 and phase 3, indicating a narrowing of the gender gap during transition period. 
+
+```{r}
+model_phase_gender_df <- data.frame(
+  Term      = c("(Intercept)",
+                "Phase 2", "Phase 3",
+                "Gender Male",
+                "Phase 2 x Gender Male", "Phase 3 x Gender Male"),
+  Estimate  = c(3.3227,
+                -0.0557, -0.1509,
+                -0.1047,
+                0.0995, 0.0168),
+  Std.Error = c(0.0112,
+                0.0222, 0.0198,
+                0.0160,
+                0.0320, 0.0285),
+  t.value   = c(295.869,
+                -2.504, -7.618,
+                -6.537,
+                3.107, 0.591),
+  p.value   = c("<2e-16",
+                "0.0123", "2.62e-14",
+                "6.34e-11",
+                "0.0019", "0.5544"),
+  Sig       = c("***",
+                "*", "***",
+                "***",
+                "**", "")
+)
+
+knitr::kable(model_phase_gender_df,
+             col.names = c("Term", "Estimate", "Std. Error",
+                           "t value", "p value", ""),
+             align  = "lrrrrl",
+             caption = "Phase Model: Compliance ~ Phase x Gender")
+```
+
+### Phase x Employment (Model M3C)
+Model 3C showed only not-working group higher compliance ($\beta = 0.167$, $p < 0.001$) compared to full-time compliance reference level but largest decline in phase 2 of any group ($\beta = -0.161$, $p < 0.001$). The retired group also showed the decline in both phase 2 and phase 3. while full-time and part-time workers showed no significant phase interactions. 
+
+```{r}
+model_phase_emp_df <- data.frame(
+  Term      = c("(Intercept)",
+                "Phase 2", "Phase 3",
+                "Not working", "Part-time", "Retired",
+                "Phase 2 x Not working", "Phase 3 x Not working",
+                "Phase 2 x Part-time", "Phase 3 x Part-time",
+                "Phase 2 x Retired", "Phase 3 x Retired"),
+  Estimate  = c(3.2730,
+                0.0650, -0.1043,
+                0.1670, -0.1321, -0.0471,
+                -0.1610, -0.0759,
+                -0.0493, -0.0331,
+                -0.1095, -0.0544),
+  Std.Error = c(0.0137,
+                0.0271, 0.0241,
+                0.0217, 0.0216, 0.0224,
+                0.0438, 0.0388,
+                0.0428, 0.0384,
+                0.0444, 0.0394),
+  t.value   = c(239.030,
+                2.397, -4.334,
+                7.717, -6.109, -2.104,
+                -3.673, -1.955,
+                -1.150, -0.863,
+                -2.465, -1.383),
+  p.value   = c("<2e-16",
+                "0.0165", "1.47e-05",
+                "1.21e-14", "1.01e-09", "0.0354",
+                "0.0002", "0.0506",
+                "0.2501", "0.3884",
+                "0.0137", "0.1668"),
+  Sig       = c("***",
+                "*", "***",
+                "***", "***", "*",
+                "***", ".", 
+                "", "",
+                "*", "")
+)
+
+knitr::kable(model_phase_emp_df,
+             col.names = c("Term", "Estimate", "Std. Error",
+                           "t value", "p value", ""),
+             align  = "lrrrrl",
+             caption = "Phase Model: Compliance ~ Phase x Employment Group")
+```
+
+
+## Combined phase interaction (Model 4)
+Model 4 incorporated all demographic phase interaction. Relative to phase 1, the reference group showed a modest compliance decline in phase 2 and phase 3. While age group in phase 3 interaction remained significant after controlling for gender and employment status, confirming that the 18-30 age group examined the steepest phase 3 decline. 
+
+```{r}
+model_full_df <- data.frame(
+  Term      = c("(Intercept)",
+                "Phase 2", "Phase 3",
+                "Age 30-45", "Age 45-60", "Age Over 60",
+                "Gender Male",
+                "Not working", "Part-time", "Retired",
+                "Phase 2 x Age 30-45", "Phase 3 x Age 30-45",
+                "Phase 2 x Age 45-60", "Phase 3 x Age 45-60",
+                "Phase 2 x Age Over 60", "Phase 3 x Age Over 60",
+                "Phase 2 x Gender Male", "Phase 3 x Gender Male",
+                "Phase 2 x Not working", "Phase 3 x Not working",
+                "Phase 2 x Part-time", "Phase 3 x Part-time",
+                "Phase 2 x Retired", "Phase 3 x Retired"),
+  Estimate  = c(3.4583,
+                -0.0579, -0.2929,
+                -0.0388, -0.3105, -0.3314,
+                -0.0960,
+                0.1590, -0.1333, 0.1414,
+                0.1019, 0.2001,
+                0.0627, 0.2626,
+                0.1071, 0.2007,
+                0.0823, 0.0082,
+                -0.1303, -0.0524,
+                -0.0201, -0.0103,
+                -0.1319, -0.0748),
+  Std.Error = c(0.0241,
+                0.0479, 0.0432,
+                0.0235, 0.0245, 0.0294,
+                0.0163,
+                0.0223, 0.0224, 0.0301,
+                0.0473, 0.0425,
+                0.0493, 0.0443,
+                0.0591, 0.0533,
+                0.0327, 0.0291,
+                0.0449, 0.0399,
+                0.0443, 0.0395,
+                0.0601, 0.0534),
+  t.value   = c(143.414,
+                -1.209, -6.780,
+                -1.650, -12.685, -11.272,
+                -5.873,
+                7.145, -5.958, 4.701,
+                2.155, 4.704,
+                1.272, 5.926,
+                1.811, 3.768,
+                2.513, 0.281,
+                -2.901, -1.315,
+                -0.453, -0.261,
+                -2.193, -1.402),
+  p.value   = c("<2e-16",
+                "0.2265", "1.22e-11",
+                "0.0989", "<2e-16", "<2e-16",
+                "4.30e-09",
+                "9.14e-13", "2.58e-09", "2.59e-06",
+                "0.0311", "2.55e-06",
+                "0.2035", "3.13e-09",
+                "0.0701", "0.0002",
+                "0.0120", "0.7789",
+                "0.0037", "0.1885",
+                "0.6506", "0.7940",
+                "0.0283", "0.1609"),
+  Sig       = c("***",
+                "", "***",
+                ".", "***", "***",
+                "***",
+                "***", "***", "***",
+                "*", "***",
+                "", "***",
+                ".", "***",
+                "*", "",
+                "**", "",
+                "", "",
+                "*", "")
+)
+
+knitr::kable(model_full_df,
+             col.names = c("Term", "Estimate", "Std. Error",
+                           "t value", "p value", ""),
+             align  = "lrrrrl",
+             caption = "Full Phase Model: Compliance ~ Phase x (Age + Gender + Employment)")
+```
+
+# Discussion
+This project aims to identify which demographic groups experience compliance fatigue first. The model's results were examined to address this question. 
+
+## Age as Predictor of Compliance and Fatigue 
+
+### Fatigue Fastest
+
+Table result 1. (baseline model) produced an unexpected findings that older Australian respondents lower average compliance than younger cohort, both group 45-60 ($\beta = -0.227$, $p < 0.001$) and the over 60 years old ($\beta = -0.213$, $p < 0.001$), showing their compliance significantly lower than the reference group (group 18-30 years old). Group 30-45 ($\beta = 0.023$, $p = 0.193$) showed no impacted result compared to the reference group 18-30 years old. This pattern raised a counter to the intuition that older adults often follow health and care polices closely because they are facing higher health risk from the Covid-19. The study conducted in the early stage of Covid-19 by Kowalski (2021) also indicated older individuals most often engaged in the health protective behaviours. They cited Protection Motivation Theory of Health indicating who believe their risk is low, the disease is mild, and who do not believe that the measures are effective, they have lowest intention in protective behaviours. This study analysed the fear levels to the risk of contracting Covid-19, resulting the over 60 group reported the lowest levels of fear, with 59.5\% reporting "not very" or "not at all" scared of having 'Coronavirus, followed by group 45-60 with 55.1\%. Conversely, the 30-45 age group had the highest fear levels at 48.7\% ('very' and "'fairly' scared), followed by the 18-30 age group, which reported second highest level at 40\%. 
+
+However, after examining compliance across three pandemic phases reveals a partially contradicts the baseline picture. Among group 18-30 age, compliance was highest in the phase 1 (estimated mean approximately 3.4) between 'Sometimes' and 'Frequently' compliance. However, in the phase 2, this group showed a slightly decline ($\beta = -0.077$, $p = 0.035$), significantly dropped in phase 3 ($\beta = -0.308$, $p < 0.001$), resulting the largest total compliance drop of any group. The significant fatigue of group 18-30 age in Phase 3 compared to group 30-45 ($\beta = 0.204$, $p < 0.001$), group 45-60 ($\beta = 0.256$, $p < 0.001$), and group over 60 years old ($\beta = 0.166$, $p<0.001$), indicating these groups declined less than group 18-30 between phase 1 and phase 3. This fatigue could be explained by how this group answer to the willingness of self-isolation for 7 days. 15.8\% of somewhat or very difficult to comply self-isolation (second level). We observed that the average level of the feeling of depression and hopelessness related to Covid-19 was highest among this group, at 13.5\%. Furthermore, at the end of phase 2, the level of depression was significantly increasing from 9.5\% (week 38) to 22.7\% (week 42).
+
+Complementary explanation is provided by @EvansWhipp2023 (pp.5-7), who found that three-quarters of Australian young adults faced at least one difficulty during pandemic restriction period. The primary source of difficulty was not seeing their friends or family in person, missing some important events, and uncertain about their future. These reasons directly effected their psychological wellbeing rather than their physical circumstance. The study further found that young adolescents reported feeling lonely and socially isolation. Notably, 9\% of young individuals was living away from their parents prior to the pandemic, yet 24\% of this group returned home once Covid-19 restrictions were introduced. 
+
+This explains that the lower compliance of young adults as a result of the cumulative of feeling depression and hopelessness, loneliness, disrupted social connection, and loss of independent.  
+
+### Recover Group
+
+Unlike other age groups, the 30-45 age group exhibited a distinct pattern during the compliance recovery observed in phase 2. In phase 1, this group reported slightly lower compliance than the 18-30 reference group ($\beta = -0.046$, $p=0.045$). The most distinctive pattern in phase 2 when $\beta = +0.127$ and $p=0.07$, showing a statistically upward movement in compliance during the transition period. This pattern can be explained by their heightened of the Covid-19, as this age group reported the highest percentage of respondents who felt 'very' or 'fairly' scared of contracting the virus (15% for very scared and 33.7% for fairly scared to contract the Covid-19). **depression file**. We observed the 30-45 group had the highest proportion of having children under 18 living at home with 23% reported having one child, and 21% reported having two children. While 59.8% of the 18-30 group respondents had no children at home, and 88% of over 60 respondents reported no children under 18 in their household. 
+
+The difference in household size and the fear of contracting Covid-19 together provide a coherent explanation for this recovery in phase 2. Being a parent of young children is likely to sustain protective behaviour beyond personal self-interest, extending motivation for compliance toward the wellbeing of dependents. This raised further concern for those with dependent children, as children under the age of 12 remained ineligible for vaccination for much of the study period. According to the Australian Government (2021), approval for pediatric vaccination among 5 to 11 years old was not granted until 5 December 2021. This family protection effect appears to have contributed to the strong recovery in compliance observed during phase 2. 
+
+### Non-compliance Group 
+
+In contrast to the progressive compliance fatigue observed among young adults, we also observed the non-compliance patterns of the over 45 years old group. The 'fatigue' term is a progressive erosion of behavior that was initially present then decline from a higher baseline ([@Taylor2022]). However, the 45-60 and over 60 groups showed significantly lower compliance from early period (Phase 1 baseline with $\beta = -0.299$ and $\beta = -0.0261$ respectively, both $p < 0.001$), with no significantly change across phase 2 and phase 3. This pattern suggests a phenomenon referred to as 'non-compliance' rather than 'fatigue'. The 45-60 and over 60 groups reported the lowest fear levels, at 39.4% and 36.8%, respectively, indicating that a majority in these groups were 'not very' or 'not at all' scared of contracting Covid-19. Studies by Fortner et al. (2020), Thorson and Powell (2020), Cicirelli (2002), and Russac et al. (2007) as cited in @Pasion2020, similarly reported that older adults reported tend to exhibit lower fear of death, with fear levels instead peaking around middle age before declining with advancing age. This finding closely aligns with our results, which showed that the 30-45 age group reported the highest fear of death rate, at 48.7%. 
+
+We observed that within over 60 age group, more than half of respondents generally reported 'not at all' experiencing feelings of depression and anxiety. Similarly, within the 45-60 age group, approximately 35-50% of respondents reported the same response category as the over 60 group. These findings further support our interpretation that lower fear and reduced psychological distress among older adults reflect a distinct behavioural pattern of non-compliance, rather than a gradual erosion of compliance from an initially high baseline. 
+
+### Gender no significant difference
+
+The results from both baseline model and the phase-gender interaction model **correct model name code** indicated that gender had negligible practical importance in explaining variation in compliance behaviour, despite reaching statistical significant result. While males reported lower average compliance than females at baseline ($\beta = -0.081$, $p < 0.001$), the model explained less than 0.1% of compliance variation which is weakest demographic variable in this study. Therefore, gender is not a meaningful driver of compliance variation in the Australia context. This finding contrasts with Ryan et al. (2025) observed gender differences in face mask compliance in Australia, with females reporting higher compliance than males both before and after mandate introduction. 
+
+
+### Limitation 
+
+Although our findings identified which group fatigues fastest or non-compliance, they are limited the data we have used. First, the Imperial College London/YouGov Covid-19 Behaviour dataset has the repeated cross-sectional design limitation. Unlike longitudinal panel design in which the same respondents are surveyed repeatedly over time, the YouGov data recorded a fresh and independent sample of respondents at each survey wave. This was confirmed in our study with zero duplicate recorded detected. As each wave captured different individuals, the compliance trends observed across phases reflect changes in population-level using average compliance rather than individual-level change. The compliance fatigue results that we found examined the aggregate demographic trend rather than same individuals over time. 
+
+Second, the pandemic timeline was divided into three phases based on survey wave number: phase 1 (week 1-30), phase 2 (week 31-40), and phase 3 (week 41-54). These phases were based on the hidden pattern analysis of compliance trends and OxCGRT policy stringency data (**appendix**). However, this approach may not adequately represent the exact timing of Australia pandemic policy transitions, as survey wave boundaries do not align precisely with policy change dates recorded in OxCGRT. We observed stringency levels from the OxCGRT dataset but used them only to verify the rationale for dividing the data into three phases. 
+
+A further limitation concerns residual confounding between demographic variables. Although the combined model (M2) successfully confounding between age and employment status, particularly the retirement coefficient reversal from model M1C ($\beta = -0.082$) to model M2 ($\beta = + 0.097$) once age was controlled. It means the lower compliance of retired individuals was attributable to their age composition rather than retirement status itself. Age and employment status has the structural correlation: 87.6% of retired respondents were age over 60, and the not working group was distributed relatively evenly across age cohorts. Therefore, the employment group effects should be interpreted as descriptive associations rather than casually attributed to employment status.
+
+## Conclusion
+
+The findings of this study highlight the importance of demographically differentiated public health communication. Younger and non-employed populations, who showed high initial compliance that declined progressively, require early re-engagement strategies timed to precede phase transitions. Older Australians, whose lower compliance was present from the outset rather than the result of fatigue, require a fundamentally different approach at the very beginning of the policies introduced. 
+
+# Acknowledgements
+
+\newpage
+# Appendix
+
+## Appendix A. Fear of COVID-19 by Level
+```{r appendixA, echo=FALSE, fig.align="center", out.width="100%"}
+knitr::include_graphics(
+  "C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Appendix/fear_all_level.png"
+)
+```
+
+## Appendix . Base model 1A - Age
+```{r result-model-1a-age}
+model_1a_df <- data.frame(
+  Term      = c("(Intercept)", "Age 30-45", "Age 45-60", "Age Over 60"),
+  Estimate  = c(3.3385, 0.0227, -0.2271, -0.2125),
+  Std.Error = c(0.0136, 0.0175, 0.0184, 0.0178),
+  t.value   = c(245.011, 1.303, -12.377, -11.976),
+  p.value   = c("<2e-16", "0.193", "<2e-16", "<2e-16"),
+  Sig       = c("***", "", "***", "***")
+)
+
+knitr::kable(model_1a_df,
+             col.names = c("Term", "Estimate", "Std. Error", 
+                           "t value", "p value", ""),
+             align  = "lrrrrl",
+             caption = "Model 1a: Compliance ~ Age Group")
+```
+
+## Appendix. Base model 1B - Gender
+```{r result-model-1b-gender}
+model_1b_df <- data.frame(
+  Term      = c("(Intercept)", "Gender Male"),
+  Estimate  = c(3.2729, -0.0810),
+  Std.Error = c(0.0083, 0.0120),
+  t.value   = c(392.383, -6.769),
+  p.value   = c("<2e-16", "1.31e-11"),
+  Sig       = c("***", "***")
+)
+
+knitr::kable(model_1b_df,
+             col.names = c("Term", "Estimate", "Std. Error",
+                           "t value", "p value", ""),
+             align  = "lrrrrl",
+             caption = "Model 1b: Compliance ~ Gender")
+```
+
+## Appendix. Base model 1C - Employment status
+
+```{r}
+model_1c_df <- data.frame(
+  Term      = c("(Intercept)", "Not working", "Part-time", "Retired"),
+  Estimate  = c(3.2578, 0.1204, -0.1489, -0.0818),
+  Std.Error = c(0.0102, 0.0163, 0.0161, 0.0166),
+  t.value   = c(320.766, 7.399, -9.247, -4.927),
+  p.value   = c("<2e-16", "1.39e-13", "<2e-16", "8.38e-07"),
+  Sig       = c("***", "***", "***", "***")
+)
+
+knitr::kable(model_1c_df,
+             col.names = c("Term", "Estimate", "Std. Error",
+                           "t value", "p value", ""),
+             align  = "lrrrrl",
+             caption = "Model 1c: Compliance ~ Employment Group")
+```
+
+\newpage
+# References
+

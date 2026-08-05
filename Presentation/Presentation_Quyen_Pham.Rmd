@@ -1,0 +1,298 @@
+---
+title: "Who is most susceptible to Compliance Fatigue?"
+author: Quyen Pham - 1919118
+output:
+  beamer_presentation:
+    theme: "Copenhagen"
+    colortheme: "rose"
+date: "2026-06-23"
+header-includes:
+  - \setbeamertemplate{headline}{}
+  - \usepackage{xcolor}
+  - \definecolor{mycolor}{HTML}{1434A4}
+  - \setbeamertemplate{caption}[numbered]
+  - \graphicspath{{C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/}}
+  - \setbeamersize{text margin left=5mm, text margin right=5mm}
+  - \AtBeginDocument{\fontsize{10}{12}\selectfont}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  fig.process = NULL,
+  crop = NULL,
+  cache = TRUE
+)
+
+source("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/scripts/PartB_Covid19_Fatigue_Hidden_Pattern_Investigate.R")
+```
+
+## Research Question
+
+\textbf{\textcolor[HTML]{1434A4}{Who is most susceptible to compliance fatigue, and how does this vary across demographic groups in Australia during the COVID-19 pandemic?}}
+
+**Sub-questions:**
+\begin{itemize}
+  \item Which demographic groups show the earliest onset of compliance decay?
+  \item Does the gender gap in compliance vary by employment status?
+\end{itemize}
+
+## Problem Understanding
+
+\begin{itemize}
+\itemsep1em
+  \item Government imposed health policies\\
+  $\rightarrow$ but compliance \textbf{\textcolor{red}{never constant}}
+  \item Observed pattern: compliance started high, gradually declined \\
+  $\rightarrow$ "pandemic fatigue" (Petherick et al., 2021)
+\end{itemize}
+
+
+## Motivation
+
+\begin{itemize}
+\itemsep1em
+  \item Effective long term policies $\rightarrow$ require which populations need support
+  \item Identify who fatigues first \\
+  $\rightarrow$ \textbf{target support}, not tighten rules for everyone
+  \item Prioritise these groups for \textbf{\textcolor[HTML]{006400}{future outbreaks}}
+\end{itemize}
+
+
+## Background
+
+\begin{itemize}
+\itemsep0.8em
+
+\item \textbf{\textcolor[HTML]{1434A4}{Taylor et al. (2022)}}:
+  \begin{itemize}
+    \item Pandemic fatigue causes burnout \& apathy
+    \item People more stress
+  \end{itemize}
+
+\item \textbf{\textcolor[HTML]{1434A4}{Joana et al. (2021)}}:
+  \begin{itemize}
+    \item Young adults most susceptible to compliance fatigue in Australia
+    \item Adult group experiences psychological distress, low income
+  \end{itemize}
+
+\item \textbf{\textcolor[HTML]{1434A4}{Patherick et al. (2021)}}:
+  \begin{itemize}
+    \item Young adults, low income workers, casual employees more fatigue
+    
+  \end{itemize}
+
+\end{itemize}
+
+
+## Dataset Overview
+
+\textbf{\textcolor[HTML]{1434A4}{YouGov Behaviour Tracker (Jones, 2024)}}
+\begin{itemize}
+  \item Individual-level survey data, 30+ countries
+  \item Fortnightly surveys 2020–2022
+  \item Measures: health behaviours, trust in Gov, risk perception, demographics
+\end{itemize}
+
+\textbf{\textcolor[HTML]{1434A4}{OxCGRT Policy Tracker (Hale et al., 2021)}}
+\begin{itemize}
+  \item Daily policy records, 180+ countries
+  \item 4 group policies: Containment, Health, Economic, Vaccination
+  \item Ordinal value scale, state-level data available
+\end{itemize}
+
+## Dataset Summary
+
+```{r}
+dataset_summary <- data.frame(
+  Dataset = c("YouGov", "OxCGRT"),
+  Before  = c("53,833 x 513", "1,096 x 61"),
+  Miss80  = c(447, 3),
+  Miss50  = c(38, 5),
+  MissLt50 = c(85, 49),
+  After   = c("52,822 x 41", "1,096 x 26")
+)
+
+names(dataset_summary) <- c("Dataset", "Shape Before",
+                             ">80%", ">50%", "<50%", "Shape After")
+
+knitr::kable(dataset_summary, align = "c",
+             caption = "\\textcolor{mycolor}{Dataset summary}",
+             booktabs = TRUE)
+```
+
+
+\vspace{0.3cm}
+
+\begin{itemize}
+  \item Columns dropped if $>$ \textbf{50\% missing}
+  \item Data shape after cleaning:
+  \begin{itemize}
+    \item YouGov: 513 $\rightarrow$ 41 columns, 53,833 $\rightarrow$ 52,822 rows
+    \item OxCGRT: 61 $\rightarrow$ 26 columns, 1,096 rows unchanged
+  \end{itemize}
+\end{itemize}
+
+## Key Variables
+
+- `i12_health_6`: avoid social gatherings (1-5 scale)
+- `StringencyIndex_Average`: overall government policy stringency
+- `age_group`, `gender`, `employment_status`: demographic predictors
+- `date`: periods
+
+## Methods
+\begin{itemize}
+\itemsep0.8em
+  \item \textbf{Data Preparation:}\\
+  Split data into three phases based on observed stringency cycles
+\end{itemize}
+
+
+```{r, out.width="70%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/Policy_stringency_overtime_edited.pdf")
+```
+
+## Methods
+
+\begin{itemize}
+\itemsep0.8em
+  \item \textbf{Models: Ordinary Least Squares}
+  \begin{itemize}
+    \item \textbf{Base model}: compare compliance level across demographic groups (age / gender / employment status)
+    \item \textbf{Phase model}: test whether each group responds differently across the 3 phases
+  \end{itemize}
+\end{itemize}
+
+# Key findings
+
+## Hidden pattern
+
+\begin{itemize}
+\itemsep0.8em
+  \item Between week 30--40:
+  \begin{itemize}
+    \item "Not at all" response \textcolor{red}{decreased}
+    \item "Always" response \textcolor[HTML]{006400}{recovered}
+    \item[$\rightarrow$] policy re-tightening temporarily reversed fatigue
+  \end{itemize}
+  \item Clearly \textbf{3 cycles} during pandemic
+\end{itemize}
+
+
+```{r, out.width="100%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/Hidden_pattern_2levels.pdf")
+```
+
+## Fatigue by Age Group
+
+\begin{itemize}
+\itemsep0.8em
+  \item \textbf{Age 45+}: Not at all response was high from the very start\\
+  $\rightarrow$ \textbf{\textcolor{red}{baseline non-compliance}}, cannot be called "fatigue"
+\end{itemize}
+
+```{r, out.width="90%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/Compliance_age_group_always_notatall.pdf")
+```
+
+## Fatigue by Age Group
+
+\begin{itemize}
+\itemsep0.8em
+  \item \textbf{18-30}: started high, dropped in Phase 3\\
+  $\rightarrow$ Most fatigue
+  \item \textbf{30-45 \& 45-60}: moderate fatigue
+  \item \textbf{Over 60}: very low from start, not fatigue
+\end{itemize}
+
+```{r, out.width="100%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/age_group_results.pdf")
+```
+
+
+## Fatigue by Employment Status
+
+\begin{itemize}
+\itemsep0.6em
+  \item \textbf{Not working}: compliance started highest, declined in Phase 2 \\
+  $\rightarrow$ \textbf{\textcolor{red}{fatigues earliest}}
+  \item \textbf{Full-time}: only group recovered when
+  policy tightened $\rightarrow$ \textbf{\textcolor[HTML]{006400}{most resilient}}
+  \item \textbf{Part-time}: consistently low across all phases
+  \item \textbf{Retired}: compliance declined in phase 2, non-responsive to policy
+\end{itemize}
+
+```{r, out.width="100%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/emp_status_results.pdf")
+```
+
+## Fatigue by Gender
+
+\begin{itemize}
+\itemsep0.8em
+  \item Both genders \textbf{nearly identical trends} for all compliance levels
+  \item Gender \textbf{\textcolor{red}{not}} strongly affect compliance fatigue in population levels
+\end{itemize}
+
+```{r, out.width="90%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/Gender_level12_gap.pdf")
+```
+
+## Gender Gap: Retired Group Only
+
+\begin{itemize}
+\itemsep0.8em
+  \item Within \textbf{\textcolor{red}{Retired group}} with largest gap 
+  \item Retired males: higher "Not at all" response, lower "Always" compliance 
+  \item Model confirms: $\beta = -0.612$, $p = 0.001$
+\end{itemize}
+
+```{r, out.width="90%", fig.align="center"}
+knitr::include_graphics("C:/Users/Quyen/OneDrive/OneDrive - Adelaide University/Anthony Mays's files - Covid_Pham_Q/Code/Plots/Retired_male_female.pdf")
+```
+
+## Discussion
+
+\begin{itemize}
+\itemsep0.8em
+  \item \textbf{Not working}: fatigue first - declined phase 2 
+  \item \textbf{Age group 18-30}: fatigue most - largest total drop in phase 3
+  \item \textbf{Over 60}: not compliance over time 
+  \item \textbf{Gender}: no meaningful difference 
+  \item \textbf{Unexpected pattern}: w30-40, policy intensity increased from 40 to +70\\
+  $\rightarrow$ compliance temporarily recovered across all groups
+\end{itemize}
+
+## Answering the Sub-questions
+
+\begin{itemize}
+\itemsep0.8em
+  \item \textbf{Q1: Who fatigues earliest?} \\
+  Not working (Phase 2)
+  \item \textbf{Q2: Does gender gap vary by employment?} \\
+  Yes - gender has \textbf{no meaningful effect} at population 
+  level, but a \textbf{large significant gap} emerges within 
+  the Retired group only
+\end{itemize}
+
+## Limitation
+
+\begin{itemize}
+\itemsep0.8em
+  \item \textbf{Repeated cross-sectional design}: new sample recorded each week \\
+  $\rightarrow$ group-level trend, not individual-level change
+  \item \textbf{Single behaviour}: analysis focused on \textbf{avoid social gatherings} only\\
+  $\rightarrow$ unseen pattern, may cause bias
+  \item \textbf{Phase cut-off}: week 30-40 data-driven approximations, not pre-registered breakpoints\\
+  $\rightarrow$ sensitive to boundary choice
+  \item \textbf{Confounding}: age and employment status are not independent (\textbf{87.6\%} of retired are over 60)\\
+  $\rightarrow$ effects should be interpreted with caution
+\end{itemize}
+
+## Future Work
+
+\begin{itemize}
+\itemsep0.8em
+  \item \textbf{Psychological mediators}: trust in government and risk perception
+  \item \textbf{Cross-country comparison}: do the same demographic patterns appear in other countries
+\end{itemize}

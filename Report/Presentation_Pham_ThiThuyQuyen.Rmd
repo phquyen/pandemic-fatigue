@@ -1,0 +1,156 @@
+---
+title: "How to make PDF slides"
+author: Anthony Mays
+output:
+  beamer_presentation:
+    theme: "Copenhagen"
+    colortheme: "rose"
+header-includes:
+  - \setbeamertemplate{page number in head/foot}[totalframenumber]
+date: "2026-03-18"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# First slide
+
+Put in a new slide by using the top level heading `#`
+
+## Subheading
+
+You can put a pop-out box in your slide with a `##` heading.
+
+# Second slide
+
+- This slide has R code in it
+
+```{r}
+x <- 2+2
+y <- 6*x
+x
+y
+```
+
+# Third slide
+
+- New slide with image in Figure \ref{f:TRex}.
+- You can put a label on the image so that you can refer to it in the text.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.4\textwidth]{WikiTRex.png}
+\caption{T-Rex picture. Source Wikipedia: \scriptsize \url{https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_colored.png}}
+\label{f:TRex}
+\end{figure}
+
+- See the `Rmd` file for how this was done. All the options might be a bit confusing, so just ask me about it if you want some help to decipher it.
+
+# Changing themes
+
+- Here is a list of themes that you can use if you don't like the one in this template: \url{https://deic.uab.cat/~iblanes/beamer_gallery/index_by_theme_and_color.html}.
+
+- Just change the words in the "theme" and "colourtheme" parts of the YAML.
+
+# Some fancy things
+
+- You can progressively reveal parts of the slide with the `\pause` command.
+
+\pause
+
+- Eg. this line used a `\pause`
+
+\pause
+
+- Eg. so did this line
+
+\pause
+
+- Use the "Presentation mode" in the RStudio viewer (button in the top-right of viewer screen) to preview what it will look like in full screen mode.
+
+# Some fancy things
+
+- You can increase or decrease the size of a piece of text with `<size command> blah blah blah`.
+
+- Eg. \Large Here I have used `\Large`, \normalsize now I have changed back to normal \scriptsize and here I have used `\scriptsize`. \normalsize
+
+- Here's a list of possible sizes (in order):
+
+\scriptsize`\TINY, \Tiny, \tiny, \scriptsize, \footnotesize, \small, \normalsize (default), \large, \Large, \LARGE, \huge, \Huge` \normalsize
+
+
+
+# Some fancy things
+
+```{=latex}
+\begin{minipage}{0.3\textwidth}
+```
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{WikiTRex.png}
+\caption{\scriptsize T-Rex picture again. Source Wikipedia: \tiny \url{https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_colored.png}}
+\label{f:TRex2}
+\end{figure}
+```{=latex}
+\end{minipage}\begin{minipage}{0.55\textwidth}
+```
+- If you want to present a diagram next to some text, you can use a `minipage`.
+
+- You can adjust the `<number>\textwidth` in the `\begin{minipage}` command for each `minipage`.
+
+- This will increase or decrease the widths of each page.
+
+- Be careful not to make the widths of minipages too wide, otherwise the text will flow off the page.
+
+```{=latex}
+\end{minipage}
+```
+
+# Some fancy things
+
+- An example of setting the minipage widths too wide.
+
+```{=latex}
+\begin{minipage}{0.6\textwidth}
+```
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{WikiTRex.png}
+\caption{\scriptsize T-Rex picture again. Source Wikipedia: \tiny \url{https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_colored.png}}
+\label{f:TRex3}
+\end{figure}
+```{=latex}
+\end{minipage}\begin{minipage}{0.6\textwidth}
+```
+- Text flowing off the page because the `minipage` widths are too wide.
+
+```{=latex}
+\end{minipage}
+```
+
+# Some fancy things
+
+
+```{=latex}
+\begin{minipage}{0.55\textwidth}
+```
+- You can combine `\pause` with `minipage`
+
+\pause
+
+- Like this line and the diagram to the right
+```{=latex}
+\end{minipage}\begin{minipage}{0.4\textwidth}
+```
+\pause
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{WikiTRex.png}
+\caption{\scriptsize T-Rex picture again. Source Wikipedia: \tiny \url{https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_colored.png}}
+\label{f:TRex4}
+\end{figure}
+
+```{=latex}
+\end{minipage}
+```

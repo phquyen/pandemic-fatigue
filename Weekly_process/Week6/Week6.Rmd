@@ -1,0 +1,56 @@
+---
+title: "Week 6"
+author: Quyen Pham
+output:
+  beamer_presentation:
+    theme: "Copenhagen"
+    colortheme: "rose"
+date: "2026-07-9"
+header-includes:
+  - \setbeamertemplate{headline}{}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  fig.process = NULL,
+  crop = NULL,
+  cache = TRUE
+)
+
+```
+
+## Report Outline
+
+\begin{enumerate}
+\itemsep0.8em
+  \item Abstract
+  \item Introduction
+  \item Background
+  \item Methods
+  \begin{enumerate}
+    \item Resources
+    \item Variable selection
+    \item Models
+    \item Algorithm
+    \item Math equations
+  \end{enumerate}
+  \item Results
+  \begin{enumerate}
+    \item Descriptive statistics
+    \item Model results
+  \end{enumerate}
+  \item Discussion
+  \item Acknowledgements
+  \item References
+  \item Appendix
+\end{enumerate}
+
+## Current Process
+
+\begin{enumerate}
+\itemsep0.8em
+  \item Doing Reference list in the TestBibFile.bib
+  \item Methods - particularly Datasets
+\end{enumerate}
+

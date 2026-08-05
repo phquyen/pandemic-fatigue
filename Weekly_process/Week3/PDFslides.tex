@@ -1,0 +1,366 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  ignorenonframetext,
+]{beamer}
+\newif\ifbibliography
+\usepackage{pgfpages}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{: }
+\setbeamercolor{caption name}{fg=normal text.fg}
+\beamertemplatenavigationsymbolsempty
+% remove section numbering
+\setbeamertemplate{part page}{
+  \centering
+  \begin{beamercolorbox}[sep=16pt,center]{part title}
+    \usebeamerfont{part title}\insertpart\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{section page}{
+  \centering
+  \begin{beamercolorbox}[sep=12pt,center]{section title}
+    \usebeamerfont{section title}\insertsection\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{subsection page}{
+  \centering
+  \begin{beamercolorbox}[sep=8pt,center]{subsection title}
+    \usebeamerfont{subsection title}\insertsubsection\par
+  \end{beamercolorbox}
+}
+% Prevent slide breaks in the middle of a paragraph
+\widowpenalties 1 10000
+\raggedbottom
+\AtBeginPart{
+  \frame{\partpage}
+}
+\AtBeginSection{
+  \ifbibliography
+  \else
+    \frame{\sectionpage}
+  \fi
+}
+\AtBeginSubsection{
+  \frame{\subsectionpage}
+}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{Copenhagen}
+\usecolortheme[]{rose}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Weekly Progress Presentation},
+  pdfauthor={Quyen Pham},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{\texorpdfstring{Weekly Progress
+Presentation}{Weekly Progress Presentation}}
+\author{\texorpdfstring{Quyen Pham}{Quyen Pham}}
+\date{2026-06-19}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}[fragile]{First slide}
+\protect\phantomsection\label{first-slide}
+Put in a new slide by using the top level heading \texttt{\#}
+
+\begin{block}{Subheading}
+\protect\phantomsection\label{subheading}
+You can put a pop-out box in your slide with a \texttt{\#\#} heading.
+\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Second slide}
+\protect\phantomsection\label{second-slide}
+\begin{itemize}
+\tightlist
+\item
+  This slide has R code in it
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \DecValTok{2}\SpecialCharTok{+}\DecValTok{2}
+\NormalTok{y }\OtherTok{\textless{}{-}} \DecValTok{6}\SpecialCharTok{*}\NormalTok{x}
+\NormalTok{x}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 4
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{y}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 24
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Third slide}
+\protect\phantomsection\label{third-slide}
+\begin{itemize}
+\tightlist
+\item
+  New slide with image in Figure \ref{f:TRex}.
+\item
+  You can put a label on the image so that you can refer to it in the
+  text.
+\end{itemize}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.4\textwidth]{WikiTRex.png}
+\caption{T-Rex picture. Source Wikipedia: \scriptsize \url{https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_colored.png}}
+\label{f:TRex}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  See the \texttt{Rmd} file for how this was done. All the options might
+  be a bit confusing, so just ask me about it if you want some help to
+  decipher it.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Changing themes}
+\protect\phantomsection\label{changing-themes}
+\begin{itemize}
+\item
+  Here is a list of themes that you can use if you don't like the one in
+  this template:
+  \url{https://deic.uab.cat/~iblanes/beamer_gallery/index_by_theme_and_color.html}.
+\item
+  Just change the words in the ``theme'' and ``colourtheme'' parts of
+  the YAML.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Some fancy things}
+\protect\phantomsection\label{some-fancy-things}
+\begin{itemize}
+\tightlist
+\item
+  You can progressively reveal parts of the slide with the
+  \texttt{\textbackslash{}pause} command.
+\end{itemize}
+
+\pause
+
+\begin{itemize}
+\tightlist
+\item
+  Eg. this line used a \texttt{\textbackslash{}pause}
+\end{itemize}
+
+\pause
+
+\begin{itemize}
+\tightlist
+\item
+  Eg. so did this line
+\end{itemize}
+
+\pause
+
+\begin{itemize}
+\tightlist
+\item
+  Use the ``Presentation mode'' in the RStudio viewer (button in the
+  top-right of viewer screen) to preview what it will look like in full
+  screen mode.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Some fancy things}
+\protect\phantomsection\label{some-fancy-things-1}
+\begin{itemize}
+\item
+  You can increase or decrease the size of a piece of text with
+  \texttt{\textless{}size\ command\textgreater{}\ blah\ blah\ blah}.
+\item
+  Eg. \Large Here I have used \texttt{\textbackslash{}Large},
+  \normalsize now I have changed back to normal \scriptsize and here I
+  have used \texttt{\textbackslash{}scriptsize}. \normalsize
+\item
+  Here's a list of possible sizes (in order):
+\end{itemize}
+
+\scriptsize\texttt{\textbackslash{}TINY,\ \textbackslash{}Tiny,\ \textbackslash{}tiny,\ \textbackslash{}scriptsize,\ \textbackslash{}footnotesize,\ \textbackslash{}small,\ \textbackslash{}normalsize\ (default),\ \textbackslash{}large,\ \textbackslash{}Large,\ \textbackslash{}LARGE,\ \textbackslash{}huge,\ \textbackslash{}Huge}
+\normalsize
+\end{frame}
+
+\begin{frame}[fragile]{Some fancy things}
+\protect\phantomsection\label{some-fancy-things-2}
+\begin{minipage}{0.3\textwidth}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{WikiTRex.png}
+\caption{\scriptsize T-Rex picture again. Source Wikipedia: \tiny \url{https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_colored.png}}
+\label{f:TRex2}
+\end{figure}
+
+\end{minipage}\begin{minipage}{0.55\textwidth}
+
+\begin{itemize}
+\item
+  If you want to present a diagram next to some text, you can use a
+  \texttt{minipage}.
+\item
+  You can adjust the
+  \texttt{\textless{}number\textgreater{}\textbackslash{}textwidth} in
+  the \texttt{\textbackslash{}begin\{minipage\}} command for each
+  \texttt{minipage}.
+\item
+  This will increase or decrease the widths of each page.
+\item
+  Be careful not to make the widths of minipages too wide, otherwise the
+  text will flow off the page.
+\end{itemize}
+
+\end{minipage}
+\end{frame}
+
+\begin{frame}[fragile]{Some fancy things}
+\protect\phantomsection\label{some-fancy-things-3}
+\begin{itemize}
+\tightlist
+\item
+  An example of setting the minipage widths too wide.
+\end{itemize}
+
+\begin{minipage}{0.6\textwidth}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{WikiTRex.png}
+\caption{\scriptsize T-Rex picture again. Source Wikipedia: \tiny \url{https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_colored.png}}
+\label{f:TRex3}
+\end{figure}
+
+\end{minipage}\begin{minipage}{0.6\textwidth}
+
+\begin{itemize}
+\tightlist
+\item
+  Text flowing off the page because the \texttt{minipage} widths are too
+  wide.
+\end{itemize}
+
+\end{minipage}
+\end{frame}
+
+\begin{frame}[fragile]{Some fancy things}
+\protect\phantomsection\label{some-fancy-things-4}
+\begin{minipage}{0.55\textwidth}
+
+\begin{itemize}
+\tightlist
+\item
+  You can combine \texttt{\textbackslash{}pause} with \texttt{minipage}
+\end{itemize}
+
+\pause
+
+\begin{itemize}
+\tightlist
+\item
+  Like this line and the diagram to the right
+\end{itemize}
+
+\end{minipage}\begin{minipage}{0.4\textwidth}
+
+\pause
+\begin{figure}
+\centering
+\includegraphics[width=0.8\textwidth]{WikiTRex.png}
+\caption{\scriptsize T-Rex picture again. Source Wikipedia: \tiny \url{https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_colored.png}}
+\label{f:TRex4}
+\end{figure}
+
+\end{minipage}
+\end{frame}
+
+\end{document}
