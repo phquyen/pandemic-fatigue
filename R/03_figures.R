@@ -1,10 +1,20 @@
-# 03_figures.R - the three figures used in the README
+# 03_figures.R - the figures used in the README.
+# Run with options(figures.dark = TRUE) for the dark versions used on the website
+# (R/04_site_figures.R does this).
 
 suppressPackageStartupMessages({library(dplyr); library(ggplot2)})
 survey <- readRDS("data/survey.rds")
 
-blue <- "#257de0"; orange <- "#f47230"; grey <- "#b5b5b5"
-ink <- "#191919"; ink2 <- "#666666"
+dark <- isTRUE(getOption("figures.dark"))
+out_dir <- if (dark) "outputs/figures/site" else "outputs/figures"
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+if (dark) {
+  blue <- "#338ced"; orange <- "#e76624"; ink <- "#fafafa"; ink2 <- "#a3a3a3"
+  surface <- "#141414"; grid <- "#262626"; band_alpha <- 0.22
+} else {
+  blue <- "#257de0"; orange <- "#f47230"; ink <- "#191919"; ink2 <- "#666666"
+  surface <- "white"; grid <- "#e8e8e8"; band_alpha <- 0.18
+}
 theme_set(theme_minimal(base_size = 12) + theme(
   text = element_text(colour = ink), axis.text = element_text(colour = ink2),
   plot.title = element_text(face = "bold", size = 15),
@@ -12,12 +22,13 @@ theme_set(theme_minimal(base_size = 12) + theme(
   plot.caption = element_text(colour = ink2, size = 8.5, hjust = 0),
   plot.title.position = "plot", plot.caption.position = "plot",
   panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
-  panel.grid.major.y = element_line(colour = "#e8e8e8", linewidth = 0.3),
-  strip.text = element_text(face = "bold", size = 12, hjust = 0),
-  plot.background = element_rect(fill = "white", colour = NA),
+  panel.grid.major.y = element_line(colour = grid, linewidth = 0.3),
+  strip.text = element_text(face = "bold", size = 12, hjust = 0, colour = ink),
+  plot.background = element_rect(fill = surface, colour = NA),
+  legend.text = element_text(colour = ink), legend.title = element_text(colour = ink),
   plot.margin = margin(14, 16, 10, 14)))
 source_note <- "Source: Imperial College London / YouGov COVID-19 Behaviour Tracker; OxCGRT. Weighted means."
-save_fig <- function(p, name, h) ggsave(file.path("outputs/figures", paste0(name, ".png")),
+save_fig <- function(p, name, h) ggsave(file.path(out_dir, paste0(name, ".png")),
                                         p, width = 9, height = h, dpi = 200)
 month_axis <- scale_x_date(date_breaks = "4 months", date_labels = "%b %Y")
 y_lab <- "Avoided going out (1 = not at all, 5 = always)"
@@ -36,22 +47,31 @@ bands <- by_region |> group_by(region) |>
   filter(in_order) |> group_by(region, run) |>   # merge neighbouring waves into one band
   summarise(start = min(start), end = max(end), .groups = "drop")
 
-p1 <- ggplot(by_region, aes(date, mean)) +
-  geom_rect(data = bands, aes(xmin = start, xmax = end, ymin = -Inf, ymax = Inf),
-            inherit.aes = FALSE, fill = orange, alpha = 0.18) +
+plot_regions <- function(lines, shading) ggplot(lines, aes(date, mean)) +
+  geom_rect(data = shading, aes(xmin = start, xmax = end, ymin = -Inf, ymax = Inf),
+            inherit.aes = FALSE, fill = orange, alpha = band_alpha) +
   geom_line(colour = blue, linewidth = 0.9) +
   facet_wrap(~region, ncol = 1) + month_axis +
   scale_y_continuous(limits = c(2.4, 4.4), breaks = c(2.5, 3, 3.5, 4)) +
   labs(title = "People stayed in when told to, and went out when the order ended",
        subtitle = "Shaded: most respondents in that survey wave were under a stay-at-home order",
        x = NULL, y = y_lab, caption = source_note)
+p1 <- plot_regions(by_region, bands)
 save_fig(p1, "01_behaviour_follows_orders", 7.5)
+if (dark) {  # wide cover for the website's project card (crops from the top left)
+  ggsave(file.path(out_dir, "cover.png"),
+         plot_regions(filter(by_region, region != regions[3]),
+                      filter(bands, region != regions[3])) + labs(caption = NULL),
+         width = 7.6, height = 5.25, dpi = 200)
+}
 
 # --- Figure 2: change since April 2020 by age ------------------------------------------
-change <- read.csv("outputs/tables/change_since_april_2020.csv") |>
-  filter(window != "Jul-Sep 2021") |>
-  mutate(window = factor(window, c("Oct-Nov 2020", "Mar 2022"),
-                         c("By Oct-Nov 2020", "By March 2022")),
+change <- bind_rows(
+  read.csv("outputs/tables/change_since_april_2020.csv") |>
+    filter(window == "Oct-Nov 2020") |> mutate(window = "Early: April to Oct-Nov 2020"),
+  read.csv("outputs/tables/change_mid_2021_to_march_2022.csv") |>
+    mutate(window = "Late: mid-2021 lockdowns to March 2022")) |>
+  mutate(window = factor(window, unique(window)),
          age_group = factor(age_group, c("61+", "46-60", "31-45", "18-30")))
 p2 <- ggplot(change, aes(estimate, age_group)) +
   geom_linerange(aes(xmin = low, xmax = high), colour = blue, linewidth = 1) +
@@ -59,34 +79,11 @@ p2 <- ggplot(change, aes(estimate, age_group)) +
   geom_text(aes(label = sprintf("%.2f", estimate)), vjust = -1.1, size = 3.6, colour = ink) +
   facet_wrap(~window) +
   scale_x_continuous(limits = c(-1.6, 0), breaks = c(-1.5, -1, -0.5, 0)) +
-  labs(title = "Over-45s pulled back first. Young adults caught up later",
-       subtitle = "Change in average score since April 2020, with 95% confidence intervals",
+  labs(title = "Older people relaxed first. Young adults relaxed most at the end",
+       subtitle = "Change in average score over each period, with 95% confidence intervals",
        x = "Change in points on the 1-5 scale", y = "Age", caption = source_note) +
-  theme(panel.grid.major.x = element_line(colour = "#e8e8e8", linewidth = 0.3),
+  theme(panel.grid.major.x = element_line(colour = grid, linewidth = 0.3),
         panel.grid.major.y = element_blank(), panel.spacing = unit(24, "pt"))
 save_fig(p2, "02_change_by_age", 4.6)
 
-# --- Figure 3: why version 1 missed it -----------------------------------------------
-by_age <- survey |> filter(age_group %in% c("18-30", "61+")) |>
-  group_by(age_group, wave) |>
-  summarise(date = mean(date), mean = weighted.mean(avoid_out, weight), .groups = "drop") |>
-  filter(wave <= 30)
-phase1 <- survey |> filter(wave <= 30, age_group %in% c("18-30", "61+")) |>
-  group_by(age_group) |> summarise(mean = weighted.mean(avoid_out, weight))
-p3 <- ggplot(by_age, aes(date, mean, colour = age_group)) +
-  geom_segment(data = phase1, aes(x = min(by_age$date), xend = max(by_age$date), yend = mean),
-               linetype = "dashed", linewidth = 0.6) +
-  geom_line(linewidth = 0.9) +
-  geom_text(data = phase1, aes(x = max(by_age$date) + 6, y = mean,
-                               label = paste0(age_group, " average\n", sprintf("%.2f", mean))),
-            hjust = 0, size = 3.4, lineheight = 0.95, colour = ink, show.legend = FALSE) +
-  scale_colour_manual(values = c("18-30" = blue, "61+" = orange), name = "Age") +
-  scale_x_date(breaks = as.Date(c("2020-04-01", "2020-07-01", "2020-10-01", "2021-01-01", "2021-04-01")),
-               date_labels = "%b %Y",
-               expand = expansion(mult = c(0.02, 0.17))) +
-  labs(title = "A 13-month average hid the biggest drop",
-       subtitle = "Waves 1-30. Dashed: the single 'Phase 1' average used in version 1 of this project",
-       x = NULL, y = y_lab, caption = source_note) +
-  theme(legend.position = "top", legend.justification = "left")
-save_fig(p3, "03_why_the_average_misled", 4.8)
-cat("Figures saved to outputs/figures\n")
+cat("Figures saved to", out_dir, "\n")

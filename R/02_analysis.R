@@ -1,6 +1,7 @@
 # 02_analysis.R
-# Q1. Which age groups reduced "avoiding going out" first, and by how much?
-# Q2. Was it fatigue, or did behaviour follow the rules?
+# Q1. Did people keep following stay-at-home orders as the pandemic went on?
+# Q2. Which age groups relaxed first, and which relaxed most?
+# Q3. What might explain the differences between age groups?
 # All results are written to outputs/tables/.
 
 suppressPackageStartupMessages({library(dplyr); library(sandwich); library(MASS)})
@@ -22,11 +23,6 @@ tidy_fit <- function(model, cluster) {
   data.frame(term = names(b), estimate = b, se = se, low = b - 1.96 * se,
              high = b + 1.96 * se, p = 2 * pnorm(-abs(b / se)), row.names = NULL)
 }
-
-# --- 0. Version 1 result, reproduced --------------------------------------------
-v1_data <- mutate(survey, phase = cut(wave, c(0, 30, 40, 54), labels = c("P1", "P2", "P3")))
-v1 <- lm(avoid_out ~ phase * age_group, v1_data)
-save_table(data.frame(term = names(coef(v1)), estimate = coef(v1)), "v1_reproduced")
 
 # --- 1. Change from April 2020, by age --------------------------------------------
 windows <- list("Apr 2020" = 1:4, "Oct-Nov 2020" = 17:20,
@@ -53,6 +49,31 @@ save_table(change, "change_since_april_2020")
 m_gap <- fit(avoid_out ~ window * age_group, in_window)
 save_table(tidy_fit(m_gap, in_window$state_wave) |> filter(grepl(":", term)),
            "change_vs_18_30")
+
+# The end of the pandemic: from the mid-2021 lockdowns to March 2022
+late <- filter(in_window, window %in% c("Jul-Sep 2021", "Mar 2022"))
+late_change <- bind_rows(lapply(levels(survey$age_group), function(g) {
+  d <- filter(late, age_group == g)
+  tidy_fit(fit(avoid_out ~ window, d), d$state_wave) |>
+    filter(term == "windowMar 2022") |>
+    transmute(age_group = g, estimate, low, high)
+}))
+save_table(late_change, "change_mid_2021_to_march_2022")
+m_late <- fit(avoid_out ~ window * age_group, late)
+save_table(tidy_fit(m_late, late$state_wave) |> filter(grepl(":", term)),
+           "late_change_vs_18_30")
+
+# --- 1b. Possible reasons: fear of infection and children at home ---------------
+save_table(survey |> group_by(age_group) |>
+             summarise(pct_scared = 100 * weighted.mean(scared, weight, na.rm = TRUE),
+                       n_scared = sum(!is.na(scared)),
+                       pct_children = 100 * weighted.mean(children, weight, na.rm = TRUE),
+                       n_children = sum(!is.na(children))),
+           "fear_and_children_by_age")
+
+# Gender, comparing people in the same state and wave
+m_gender <- fit(avoid_out ~ gender + age_group + employment + state + factor(wave), survey)
+save_table(tidy_fit(m_gender, survey$state_wave) |> filter(term == "genderMale"), "gender_gap")
 
 # --- 2. Change in 2020 after allowing for the rules in force ------------------------
 y2020 <- survey |> filter(date < as.Date("2020-12-01")) |>

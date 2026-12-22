@@ -31,6 +31,11 @@ survey <- raw |>
     state, gender, age, weight,
     # "Avoided going out in general", 1 = Not at all ... 5 = Always
     avoid_out = unname(response_scale[i12_health_6]),
+    # Asked only in some waves: fear in waves 4-16, children in waves 39-54
+    scared = case_when(grepl("very scared|fairly scared", WCRV_4) & !grepl("not very", WCRV_4) ~ TRUE,
+                       grepl("not very|not at all", WCRV_4) ~ FALSE),
+    children = case_when(household_children %in% c("1", "2", "3", "4", "5 or more") ~ TRUE,
+                         household_children == "0" | grepl("^None", household_children) ~ FALSE),
     age_group = cut(age, c(17, 30, 45, 60, Inf),
                     labels = c("18-30", "31-45", "46-60", "61+")),
     employment = case_when(
@@ -62,7 +67,7 @@ survey <- survey |>
 stopifnot(
   "unexpected row count"       = nrow(survey) == 53833,
   "expected 54 survey waves"   = identical(sort(unique(survey$wave)), 1:54),
-  "missing values after join"  = !anyNA(survey),
+  "missing values after join"  = !anyNA(select(survey, -scared, -children)),
   "outcome outside 1-5"        = all(survey$avoid_out %in% 1:5),
   "dates outside study period" = all(survey$date >= as.Date("2020-04-01") &
                                        survey$date <= as.Date("2022-03-31"))
