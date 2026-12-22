@@ -1,0 +1,12 @@
+# R / RStudio session files
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
+*.RData
+
+# Respondent-level survey data: YouGov holds the copyright, so it is downloaded, not stored
+data/
+
+# Personal notes (study guide, interview preparation)
+notes/
